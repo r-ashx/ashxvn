@@ -1,65 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Learning Notes — Raj Shamani × Dr. Sahar Yousef</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Executive & Desktop Support L1 — Complete Prep Guide</title>
   <style>
     :root {
-      /* Light Palette */
-      --bg-color: #f8f9fa;
-      --card-bg: #ffffff;
-      --text-color: #212529;
-      --text-muted: #6c757d;
-      --border-color: #e9ecef;
-      --accent-color: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-light: #eff6ff;
-      --header-bg: rgba(255, 255, 255, 0.95);
-      --sidebar-bg: #f1f5f9;
-      --highlight-bg: #fef08a;
-      --highlight-color: #000000;
-
-      /* Box Colors */
-      --note-bg: #eff6ff;
-      --note-border: #3b82f6;
-      --warning-bg: #fffbeeb;
-      --warning-border: #f59e0b;
-      --tip-bg: #f0fdf4;
-      --tip-border: #22c55e;
-      --def-bg: #faf5ff;
-      --def-border: #a855f7;
-
-      /* Typography */
-      --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-      --font-code: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
-      --base-font-size: 16px;
-      --line-height: 1.7;
-      --max-content-width: 850px;
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: rgba(23, 32, 51, 0.78);
+      --border-glass: rgba(255, 255, 255, 0.09);
+      --border-accent: rgba(56, 189, 248, 0.35);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --shadow-glow: 0 10px 30px -10px rgba(56, 189, 248, 0.22);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    [data-theme="dark"] {
-      --bg-color: #0f172a;
-      --card-bg: #1e293b;
-      --text-color: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border-color: #334155;
-      --accent-color: #3b82f6;
-      --accent-hover: #60a5fa;
-      --accent-light: #1e293b;
-      --header-bg: rgba(15, 23, 42, 0.95);
-      --sidebar-bg: #1e293b;
-      --highlight-bg: #854d0e;
-      --highlight-color: #ffffff;
-
-      --note-bg: #1e3a8a33;
-      --note-border: #3b82f6;
-      --warning-bg: #78350f33;
-      --warning-border: #f59e0b;
-      --tip-bg: #064e3b33;
-      --tip-border: #22c55e;
-      --def-bg: #581c8733;
-      --def-border: #a855f7;
+    body.light-mode {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --border-glass: rgba(15, 23, 42, 0.12);
+      --border-accent: rgba(2, 132, 199, 0.38);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-cyan: #0284c7;
+      --accent-indigo: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --shadow-glow: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
     }
 
     * {
@@ -69,1520 +48,1725 @@
     }
 
     body {
-      font-family: var(--font-main);
-      font-size: var(--base-font-size);
-      line-height: var(--line-height);
-      color: var(--text-color);
-      background-color: var(--bg-color);
-      transition: background-color 0.2s ease, color 0.2s ease;
-      display: flex;
-      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(129, 140, 248, 0.08) 0%, transparent 40%);
+      color: var(--text-primary);
+      line-height: 1.65;
       min-height: 100vh;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Reading Progress Bar */
-    #progress-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: transparent;
-      z-index: 1001;
-    }
-
-    #progress-bar {
-      height: 100%;
-      background: var(--accent-color);
-      width: 0%;
-      transition: width 0.1s;
-    }
-
-    /* Header */
+    /* Sticky Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 1000;
-      background: var(--header-bg);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-color);
-      padding: 0.5rem 1.5rem;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(11, 15, 25, 0.86);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 14px 20px;
+    }
+
+    body.light-mode header {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      height: 60px;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 12px;
     }
 
-    .brand h1 {
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+    }
+
+    .brand-title h1 {
       font-size: 1.15rem;
       font-weight: 700;
-      color: var(--text-color);
-      white-space: nowrap;
+      letter-spacing: -0.01em;
     }
 
-    .toggle-sidebar-btn {
-      display: none;
-      background: none;
-      border: none;
-      color: var(--text-color);
-      font-size: 1.25rem;
-      cursor: pointer;
-      padding: 0.25rem 0.5rem;
-      border-radius: 4px;
+    .brand-title p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
-    .header-controls {
+    .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      flex-grow: 1;
-      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .search-box {
-      position: relative;
-      max-width: 320px;
-      width: 100%;
+    .btn {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-glass);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
     }
 
-    .search-box input {
+    .btn:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn.active-filter {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Stats Overview */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-accent);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin: 4px 0;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar-wrap {
       width: 100%;
-      padding: 0.4rem 0.75rem 0.4rem 2rem;
+      height: 8px;
+      background: rgba(148, 163, 184, 0.18);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-emerald), var(--accent-cyan));
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    /* Timetable & Cheatsheet Panels */
+    .reference-section {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 900px) {
+      .reference-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-cyan);
+    }
+
+    .timetable-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .timetable-table th,
+    .timetable-table td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .timetable-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    .timetable-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .session-check {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent-emerald);
+      cursor: pointer;
+    }
+
+    .priority-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 3px solid var(--accent-amber);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    /* Quick Reference Cheatsheets */
+    .cheat-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cheat-tab {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 5px 10px;
       border-radius: 6px;
-      border: 1px solid var(--border-color);
-      background: var(--card-bg);
-      color: var(--text-color);
-      font-size: 0.875rem;
-      outline: none;
-      transition: border-color 0.2s;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
     }
 
-    .search-box input:focus {
-      border-color: var(--accent-color);
+    .cheat-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .cheat-content {
+      display: none;
+      font-size: 0.83rem;
+    }
+
+    .cheat-content.active {
+      display: block;
+    }
+
+    .cmd-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+    }
+
+    .cmd-item {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border-glass);
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.8rem;
+      color: var(--accent-emerald);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    body.light-mode .cmd-item {
+      background: #f8fafc;
+    }
+
+    .cmd-item:hover {
+      border-color: var(--accent-emerald);
+    }
+
+    .copy-tag {
+      font-family: sans-serif;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+    }
+
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border-glass);
+      font-size: 0.8rem;
+    }
+
+    .mini-row strong {
+      color: var(--accent-cyan);
+    }
+
+    /* Search & Filter Bar */
+    .controls-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 16px 11px 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-glass);
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    body.light-mode .search-input {
+      background: #f8fafc;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
 
     .search-icon {
       position: absolute;
-      left: 0.6rem;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 0.85rem;
       color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .search-stats {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      margin-left: 0.25rem;
-    }
-
-    .btn-group {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      padding: 2px;
-    }
-
-    .btn {
-      background: transparent;
-      border: none;
-      color: var(--text-color);
-      padding: 0.3rem 0.6rem;
-      font-size: 0.85rem;
-      border-radius: 4px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
-    }
-
-    .btn:hover {
-      background: var(--border-color);
-    }
-
-    /* Layout */
-    .app-container {
-      display: flex;
-      flex: 1;
-    }
-
-    /* Sidebar */
-    aside {
-      width: 280px;
-      background: var(--sidebar-bg);
-      border-right: 1px solid var(--border-color);
-      padding: 1.25rem 1rem;
-      position: sticky;
-      top: 60px;
-      height: calc(100vh - 60px);
-      overflow-y: auto;
-      flex-shrink: 0;
-      transition: transform 0.3s ease;
-    }
-
-    .toc-title {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
-      font-weight: 700;
-    }
-
-    .toc-list {
-      list-style: none;
-    }
-
-    .toc-item {
-      margin-bottom: 0.25rem;
-    }
-
-    .toc-link {
-      display: block;
-      padding: 0.35rem 0.6rem;
-      color: var(--text-color);
-      text-decoration: none;
-      font-size: 0.875rem;
-      border-radius: 4px;
-      line-height: 1.4;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .toc-link:hover {
-      background: var(--card-bg);
-      color: var(--accent-color);
-    }
-
-    .toc-link.active {
-      background: var(--accent-color);
-      color: #ffffff !important;
-      font-weight: 500;
-    }
-
-    .toc-link.level-h2 { padding-left: 0.6rem; font-weight: 600; }
-    .toc-link.level-h3 { padding-left: 1.25rem; font-size: 0.825rem; opacity: 0.9; }
-
-    /* Main Area */
-    main {
-      flex: 1;
-      padding: 2.5rem 1.5rem 4rem;
-      display: flex;
-      justify-content: center;
-    }
-
-    .content-wrapper {
-      width: 100%;
-      max-width: var(--max-content-width);
-    }
-
-    .meta-info {
-      display: flex;
-      gap: 1rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 0.75rem;
-    }
-
-    /* Typography & Content Formatting */
-    .content h1 {
-      font-size: 2.25rem;
-      line-height: 1.25;
-      margin-bottom: 1rem;
-      color: var(--text-color);
-      letter-spacing: -0.02em;
-    }
-
-    .content h2 {
-      font-size: 1.5rem;
-      margin-top: 2.5rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--border-color);
-      color: var(--text-color);
-      scroll-margin-top: 80px;
-    }
-
-    .content h3 {
-      font-size: 1.2rem;
-      margin-top: 1.75rem;
-      margin-bottom: 0.75rem;
-      color: var(--text-color);
-      scroll-margin-top: 80px;
-    }
-
-    .content p {
-      margin-bottom: 1.25rem;
-    }
-
-    .content ul, .content ol {
-      margin-bottom: 1.25rem;
-      padding-left: 1.5rem;
-    }
-
-    .content li {
-      margin-bottom: 0.4rem;
-    }
-
-    .content blockquote {
-      border-left: 4px solid var(--accent-color);
-      padding: 0.5rem 0 0.5rem 1rem;
-      margin: 1.25rem 0;
-      color: var(--text-muted);
-      font-style: italic;
-      background: var(--accent-light);
-      border-radius: 0 4px 4px 0;
-    }
-
-    /* Highlight Boxes */
-    .info-box {
-      padding: 1rem 1.25rem;
-      margin: 1.5rem 0;
-      border-radius: 6px;
-      border-left: 4px solid;
-    }
-
-    .info-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    .box-note {
-      background: var(--note-bg);
-      border-color: var(--note-border);
-    }
-
-    .box-warning {
-      background: var(--warning-bg);
-      border-color: var(--warning-border);
-    }
-
-    .box-tip {
-      background: var(--tip-bg);
-      border-color: var(--tip-border);
-    }
-
-    .box-definition {
-      background: var(--def-bg);
-      border-color: var(--def-border);
-    }
-
-    .box-title {
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.4rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    /* Code Blocks */
-    .code-container {
-      position: relative;
-      margin: 1.5rem 0;
-    }
-
-    pre {
-      background: #1e293b;
-      color: #f8fafc;
-      padding: 1rem;
-      border-radius: 6px;
-      overflow-x: auto;
-      font-family: var(--font-code);
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-
-    [data-theme="dark"] pre {
-      background: #0f172a;
-      border: 1px solid var(--border-color);
-    }
-
-    .copy-btn {
-      position: absolute;
-      top: 0.5rem;
-      right: 0.5rem;
-      background: rgba(255, 255, 255, 0.1);
-      border: none;
-      color: #f8fafc;
-      padding: 0.25rem 0.5rem;
-      font-size: 0.75rem;
-      border-radius: 4px;
-      cursor: pointer;
-      backdrop-filter: blur(4px);
-    }
-
-    .copy-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    /* Tables */
-    .table-container {
-      overflow-x: auto;
-      margin: 1.5rem 0;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
       font-size: 0.95rem;
     }
 
-    th, td {
-      padding: 0.75rem 1rem;
-      border: 1px solid var(--border-color);
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    th {
-      background: var(--sidebar-bg);
+    .cat-pill {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-muted);
+      border: 1px solid var(--border-glass);
+      padding: 6px 13px;
+      border-radius: 99px;
+      font-size: 0.8rem;
       font-weight: 600;
-    }
-
-    /* Search Highlights */
-    mark.search-highlight {
-      background-color: var(--highlight-bg);
-      color: var(--highlight-color);
-      padding: 0 2px;
-      border-radius: 2px;
-    }
-
-    mark.search-highlight.current {
-      outline: 2px solid var(--accent-color);
-    }
-
-    /* Back to top */
-    #back-to-top {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      background: var(--accent-color);
-      color: #ffffff;
-      border: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
       cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cat-pill:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .cat-pill.active {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Always-Open Q&A Cards */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .qa-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .qa-card:hover {
+      border-color: var(--border-accent);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .qa-card.mastered {
+      border-left: 4px solid var(--accent-emerald);
+    }
+
+    .qa-header {
+      padding: 16px 20px 12px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(56, 189, 248, 0.04);
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .qa-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .qa-meta {
       display: flex;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-cat {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(129, 140, 248, 0.16);
+      color: var(--accent-indigo);
+    }
+
+    .tag-priority {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--accent-amber);
+    }
+
+    .qa-question {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .qa-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid var(--border-glass);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.2s, visibility 0.2s, transform 0.2s;
-      z-index: 900;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: var(--transition);
     }
 
-    #back-to-top.visible {
-      opacity: 1;
-      visibility: visible;
+    .icon-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
     }
 
-    #back-to-top:hover {
-      transform: translateY(-2px);
+    .icon-btn.bookmarked {
+      background: rgba(251, 191, 36, 0.18);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
     }
 
-    /* Responsive Overlay */
-    .sidebar-overlay {
-      display: none;
-      position: fixed;
-      top: 60px;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.4);
-      z-index: 999;
+    .icon-btn.done {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
     }
 
-    /* Media Queries */
-    @media (max-width: 868px) {
-      .toggle-sidebar-btn {
-        display: block;
-      }
-
-      aside {
-        position: fixed;
-        left: 0;
-        top: 60px;
-        bottom: 0;
-        z-index: 1000;
-        transform: translateX(-100%);
-        box-shadow: 4px 0 12px rgba(0,0,0,0.1);
-      }
-
-      aside.open {
-        transform: translateX(0);
-      }
-
-      .sidebar-overlay.open {
-        display: block;
-      }
-
-      header {
-        padding: 0.5rem 1rem;
-      }
-
-      .search-box {
-        max-width: 180px;
-      }
-
-      main {
-        padding: 1.5rem 1rem 3rem;
-      }
+    /* Always Visible Answer Block */
+    .qa-body {
+      padding: 16px 20px 20px 20px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
     }
 
-    /* Print Styles */
+    .qa-body p {
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .qa-body p:last-child,
+    .qa-body ul:last-child,
+    .qa-body ol:last-child,
+    .qa-body table:last-child {
+      margin-bottom: 0;
+    }
+
+    .qa-body ul,
+    .qa-body ol {
+      margin: 6px 0 10px 22px;
+      color: var(--text-primary);
+    }
+
+    .qa-body li {
+      margin-bottom: 5px;
+    }
+
+    .qa-body code {
+      background: rgba(56, 189, 248, 0.13);
+      color: var(--accent-cyan);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.86rem;
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.88rem;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .comp-table th {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      text-align: left;
+      padding: 9px 12px;
+      border: 1px solid var(--border-glass);
+    }
+
+    .comp-table td {
+      padding: 8px 12px;
+      border: 1px solid var(--border-glass);
+      color: var(--text-primary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-glass);
+    }
+
     @media print {
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-        font-size: 12pt;
-        line-height: 1.5;
-      }
-
-      header, aside, #progress-container, #back-to-top, .sidebar-overlay, .copy-btn, .btn-group, .search-box {
+      header, .controls-bar, .qa-controls, .reference-section {
         display: none !important;
       }
-
-      .app-container {
-        display: block !important;
-      }
-
-      main {
-        padding: 0 !important;
-        margin: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-      }
-
-      .content-wrapper {
-        max-width: 100% !important;
-      }
-
-      .content h1 {
-        font-size: 20pt;
-        page-break-before: avoid;
-      }
-
-      .content h2 {
-        font-size: 15pt;
-        border-bottom: 1px solid #000;
-        page-break-after: avoid;
-      }
-
-      .content h3 {
-        font-size: 13pt;
-        page-break-after: avoid;
-      }
-
-      .info-box, blockquote, pre, table {
-        page-break-inside: avoid;
-        border: 1px solid #ccc !important;
-        background: #fff !important;
-        color: #000 !important;
-      }
-
-      a {
-        text-decoration: none;
+      body {
+        background: #fff;
         color: #000;
+      }
+      .qa-card {
+        break-inside: avoid;
+        border: 1px solid #ccc;
+        margin-bottom: 12px;
       }
     }
   </style>
 </head>
 <body>
 
-  <div id="progress-container">
-    <div id="progress-bar"></div>
-  </div>
-
   <header>
-    <div class="brand">
-      <button class="toggle-sidebar-btn" id="toggle-sidebar" aria-label="Toggle Navigation Table of Contents">☰</button>
-      <h1>My Learning Notes</h1>
-    </div>
-
-    <div class="header-controls">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="search-input" placeholder="Search notes... ('/' to focus)" aria-label="Search content">
-      </div>
-      <span class="search-stats" id="search-stats"></span>
-
-      <div class="btn-group">
-        <button class="btn" id="font-decrease" title="Decrease font size">A-</button>
-        <button class="btn" id="font-reset" title="Reset font size">A</button>
-        <button class="btn" id="font-increase" title="Increase font size">A+</button>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">IT PREP</div>
+        <div class="brand-title">
+          <h1>IT Executive &amp; Desktop Support L1 — Complete Prep Guide</h1>
+          <p>Target: Mundra / Gandhidham • 25 Nov Crash Course &amp; Technical Q&amp;A</p>
+        </div>
       </div>
 
-      <button class="btn" id="theme-toggle" title="Toggle theme">🌙</button>
-      <button class="btn" id="print-btn" title="Print notes">🖨️</button>
+      <div class="header-actions">
+        <button class="btn" id="btnBookmarkFilter" onclick="toggleBookmarkFilter()">⭐ Bookmarked (<span id="bookmarkCount">0</span>)</button>
+        <button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+        <button class="btn" id="themeToggle" onclick="toggleTheme()">☀️ Light</button>
+      </div>
     </div>
   </header>
 
-  <div class="sidebar-overlay" id="sidebar-overlay"></div>
-
-  <div class="app-container">
-    <aside id="sidebar">
-      <div class="toc-title">Table of Contents</div>
-      <nav>
-        <ul class="toc-list" id="toc-list">
-          <!-- Populated dynamically -->
-        </ul>
-      </nav>
-    </aside>
-
-    <main>
-      <div class="content-wrapper">
-        <div class="meta-info">
-          <span id="read-time">⏱️ Reading time: ...</span>
-          <span id="progress-text">📊 Progress: 0%</span>
-        </div>
-        <article class="content" id="main-content">
-          <!-- Content rendered here dynamically -->
-        </article>
+  <main class="container">
+    <!-- Overview Stats -->
+    <section class="overview-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Questions Covered</div>
+        <div class="stat-value" id="totalQuestionsStat">0</div>
+        <div class="stat-sub">Complete coverage from all 3 files</div>
       </div>
-    </main>
-  </div>
+      <div class="stat-card">
+        <div class="stat-label">Preparation Progress</div>
+        <div class="stat-value"><span id="masteredCount">0</span> / <span id="totalCountTarget">0</span></div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Crash Course Schedule</div>
+        <div class="stat-value">5–6 Hours</div>
+        <div class="stat-sub">6 Focused Sessions • <span id="sessionCompletedText">0/6</span> Done</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Top Priority Focus</div>
+        <div class="stat-value">Core 3</div>
+        <div class="stat-sub">Networking, Troubleshooting &amp; Intro</div>
+      </div>
+    </section>
 
-  <button id="back-to-top" title="Back to top" aria-label="Back to top">↑</button>
+    <!-- Timetable & Quick Reference Cheatsheets -->
+    <section class="reference-section">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📅 1-Day Crash Course Study Timetable</div>
+          <span class="badge-pill">Tomorrow: 25 Nov</span>
+        </div>
+        <table class="timetable-table">
+          <thead>
+            <tr>
+              <th>Done</th>
+              <th>Session</th>
+              <th>Topic</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="timetableBody"></tbody>
+        </table>
+        <div class="priority-note">
+          <strong>Priority Strategy:</strong> Focus heavily on <strong>Networking, Troubleshooting, and Self-Introduction</strong>. Do not spend hours studying advanced topics like VMware or server administration tonight.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">⚡ Quick Reference Cheatsheets</div>
+          <span class="badge-pill">Rapid Revision</span>
+        </div>
+        <div class="cheat-tabs">
+          <button class="cheat-tab active" onclick="switchCheatTab('cmdTab', this)">CMD Commands</button>
+          <button class="cheat-tab" onclick="switchCheatTab('termsTab', this)">Networking Acronyms</button>
+          <button class="cheat-tab" onclick="switchCheatTab('portsTab', this)">Common Ports</button>
+        </div>
+
+        <div id="cmdTab" class="cheat-content active">
+          <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">
+            Press <code>Win + R</code> → type <code>cmd</code> → Enter. Click any command to copy:
+          </p>
+          <div class="cmd-list" id="cmdList"></div>
+        </div>
+
+        <div id="termsTab" class="cheat-content">
+          <div class="mini-grid" id="termsGrid"></div>
+        </div>
+
+        <div id="portsTab" class="cheat-content">
+          <div class="mini-grid" id="portsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Category Filter -->
+    <section class="controls-bar">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search any question, keyword, command (e.g., DORA, DHCP, Trust Relationship, SLA, BitLocker, Welspun)..." oninput="renderQA()" />
+        </div>
+        <button class="btn" onclick="resetFilters()">Reset Filters</button>
+      </div>
+      <div class="category-pills" id="categoryPills"></div>
+    </section>
+
+    <!-- Always-Open Q&A Feed -->
+    <section class="qa-list" id="qaList"></section>
+  </main>
 
   <script>
-    // Raw Content Storage
-    const rawContent = `🧠 RAJ SHAMANI × DR. SAHAR YOUSEF
-Complete Learning Breakdown
-
-1. THE BIG IDEA — "LEARN THE BIOLOGICAL LAWS OF YOUR BRAIN"
-
-Most people think productivity means:
-
-Work harder → work longer → achieve more.
-
-Dr. Sahar challenges this.
-
-Her idea is:
-
-Understand your brain → work WITH it → achieve more with less wasted energy.
-
-She says people can be extremely busy while still failing to achieve their goals because they're ignoring how motivation, focus, distraction and energy actually work.
-
-Think about it like this:
-
-Bad approach:
-"I'll force myself to work 10 hours."
-
-Better approach:
-"How does my brain maintain attention? What destroys it? How do I protect it?"
-
-That's a completely different mindset.
-
-2. YOUR BRAIN IS NOT FIXED 🧠
-
-One of the most important ideas in the interview is neuroplasticity.
-
-Your brain isn't permanently locked into:
-- your current attention span
-- your current habits
-- your current memory
-- your current way of thinking
-- your current level of discipline
-
-The transcript emphasizes that the brain is dynamic and can change based on training, thoughts, feelings and habits.
-
-Therefore:
-What you repeatedly do → strengthens certain neural patterns.
-
-So if you repeatedly:
-📱 Scroll → scroll becomes easier
-😰 Worry → worrying becomes easier
-🏃 Exercise → exercising becomes easier
-📚 Focus → focusing becomes easier
-
-This is why your daily behavior matters so much.
-
-3. THE MOST IMPORTANT DIFFERENCE: BELIEF
-
-Raj asks what differentiates people who achieve extraordinary things.
-
-Dr. Sahar's answer is essentially:
-Belief.
-
-She describes highly successful people as often having a belief that obstacles aren't permanent walls.
-
-Average mindset:
-"There's a wall. I can't."
-
-High-agency mindset:
-"There's a wall. Where's the door?"
-
-The point isn't that you should believe anything magically becomes possible.
-
-The useful lesson is:
-Don't automatically interpret difficulty as impossibility.
-
-Instead ask:
-"What can I do about this?"
-
-She specifically recommends redirecting the mind when it starts telling a victim-oriented story.
-
-4. YOUR IDENTITY BECOMES A FILTER
-
-This is one of the deepest lessons in the entire video.
-
-Suppose you repeatedly tell yourself:
-"I'm bad at talking to people."
-
-Your brain starts noticing evidence that supports that story.
-
-Someone doesn't reply → "See, people don't like me."
-Someone gives short answer → "See, I'm awkward."
-
-But if your identity becomes:
-"I'm becoming confident and better at communication."
-
-You start noticing different evidence:
-Someone talks to you → opportunity.
-Someone gives feedback → learning.
-Someone responds positively → evidence of progress.
-
-The transcript explains this through the Default Mode Network (DMN), described in the conversation as the brain's "storyteller" and associated with autobiographical identity and self-narration.
-
-5. THE DMN — YOUR BRAIN'S "STORYTELLER"
-
-Dr. Sahar gives a useful mental model.
-
-DEFINITION: Default Mode Network (DMN)
-DMN = Story Studio. It asks: Who am I? What am I capable of? What happened to me? What's possible for me? What kind of person am I?
-
-The problem is that you can carry old stories for years.
-
-For example:
-"I'm unlucky."
-"People like me don't become successful."
-"I'm not disciplined."
-"I always procrastinate."
-"I'm terrible at relationships."
-
-The key question is:
-Is this story helping me?
-
-If not, you need to challenge and replace it.
-
-The transcript explicitly suggests examining which stories you're carrying and whether they're helping you become healthier, happier and more capable of achieving your goals.
-
-6. PRIMING — WHY YOUR MINDSET CHANGES WHAT YOU NOTICE
-
-This is fascinating.
-
-Imagine you're thinking:
-"I want to improve my career."
-
-Suddenly you start noticing:
-- useful people
-- ideas
-- opportunities
-- skills you need
-- information related to your goal
-
-Those things may have existed before. But you weren't paying attention to them.
-
-That's the concept of priming discussed in the video.
-
-The interview explains that repeatedly reviewing your desired story can influence what you attend to and what opportunities you notice.
-
-Simple formula:
-Belief → Attention → What you notice → Behavior → Results
-
-So: Change the story → change what you look for.
-
-7. BUT DON'T CONFUSE BELIEF WITH DELUSION ⚠️
-
-WARNING: Don't Confuse Belief with Delusion
-Belief isn't magic. Belief changes what you attempt, what you notice and how persistently you act.
-
-For example:
-
-Belief A: "I'm terrible at business."
-→ avoid opportunities
-→ don't learn
-→ give up quickly
-
-Belief B: "I'm not good at business YET, but I can learn."
-→ study
-→ experiment
-→ seek feedback
-→ continue
-
-Same person. Different behavior.
-
-8. THE 4-PART IDENTITY EXERCISE ✍️
-
-This is one of the most actionable parts of the episode. Dr. Sahar builds an identity-based framework around Raj's sleep example.
-
-Step 1 — Identity
-Ask: "What kind of person do I want to become?"
-Example: "I am the type of person who prioritizes my health because it improves my performance."
-
-Step 2 — Data
-What do you already know that supports this?
-Example: "I know that better sleep improves my ability to function."
-
-Step 3 — Benefit
-What becomes possible?
-Example: "I'll be more focused, energetic and effective."
-
-Step 4 — Habit
-Turn identity into behavior.
-Example: "I am the type of person who protects enough time for sleep."
-
-The interview demonstrates this progression from identity → facts → benefits → habit.
-
-9. DON'T SET ONLY GOALS — CREATE "IF → THEN" PLANS
-
-This is extremely useful.
-
-Weak goal:
-"I want to sleep earlier." (That's a wish.)
-
-Better:
-"When X happens, I will do Y."
-
-For example:
-WHEN: 11 PM alarm rings
-THEN: laptop closes → phone away → brush teeth → pajamas → bed routine.
-
-This is called an implementation intention in the interview. The conversation describes it as a situation-action plan, essentially an "if-then" structure.
-
-10. MAKE THE HABIT RIDICULOUSLY SMALL
-
-This is another major lesson.
-
-Don't say: "From tomorrow I'll completely transform my life."
-Instead: Make the starting action tiny.
-
-Example from the interview:
-Instead of: "I'll definitely sleep early."
-Start with: "I'll brush my teeth at 11 PM."
-Then: Brush teeth → Pajamas → Get ready → Bed.
-
-The transcript specifically recommends making the behavior as easy and small as possible.
-
-TIP: Small Habits Principle
-Small action → repeated → neural pathway strengthens → behavior becomes easier.
-
-11. WHY BAD HABITS ARE SO HARD TO BREAK
-
-This is perhaps the best section of the interview. Dr. Sahar explains that many unwanted behaviors aren't really about the behavior itself.
-
-For example, you think: "I crave Instagram."
-But underneath it might be:
-Stress → overwhelm → craving relief → Instagram → temporary distraction → guilt → more stress → Instagram again
-
-So the actual problem isn't necessarily: "I love Instagram."
-It may be: "I'm using Instagram to escape an uncomfortable emotional state."
-
-The transcript describes this cycle through feelings such as overwhelm, stress, tiredness and shame.
-
-12. THE HABIT LOOP 🔄
-
-1. Emotion ("I'm overwhelmed.")
-2. Craving ("I need relief.")
-3. Behavior ("I'll scroll.")
-4. Temporary relief ("Ahh, I don't have to think.")
-5. Problem remains (The work is still there.)
-6. Shame/guilt ("Why did I waste my time?")
-7. More negative emotion
-8. Scroll again
-
-That's the loop. And every repetition strengthens the association.
-
-13. THE SOLUTION: DON'T JUST REMOVE THE BAD HABIT
-
-This is a huge insight.
-
-If you say: "I will NEVER scroll again." — your brain still has the old pathway.
-
-Instead: Replace the behavior.
-
-Old: Stress → 📱 scrolling
-New: Stress → ⏸️ cognitive pause → 60 sec breathing → choose what to do
-
-The interview recommends a tiny replacement behavior, such as one minute of breathwork, to interrupt the automatic sequence.
-
-14. THE "60-SECOND PATTERN INTERRUPT" ⏸️
-
-This is something you can actually try.
-
-When you catch yourself automatically reaching for your phone:
-1. STOP.
-2. Ask: "What am I feeling right now?"
-3. Close your eyes for 60 seconds.
-4. Take some slow breaths.
-
-After 60 seconds: If you still genuinely want to scroll, you can choose to.
-
-The purpose isn't punishment.
-The purpose is: Create a gap between craving and action. That gap gives you back choice.
-
-15. AWARENESS COMES BEFORE CONTROL
-
-You cannot change a behavior you don't understand. So Dr. Sahar recommends:
-
-- Step 1: Notice the behavior.
-- Step 2: Identify the emotion.
-- Step 3: Identify the trigger.
-- Step 4: Pause.
-- Step 5: Choose a replacement.
-
-The transcript calls this self-knowledge and emphasizes understanding the behavior loop before trying to change it.
-
-16. DON'T ASK "WHY AM I SO UNDISCIPLINED?"
-
-Ask: "What happened immediately before I did this?"
-
-For example: Scrolling at night
-
-Don't ask: ❌ "Why am I lazy?"
-Ask: ✅ "What was I feeling before I opened Instagram?"
-
-Maybe: bored, lonely, overwhelmed, tired, anxious, avoiding work, or looking for stimulation.
-
-Now you have something you can actually work with.
-
-17. SCROLLING IS NOT NECESSARILY REST 📱
-
-You feel tired. You think: "I'll take a 20-minute break and scroll."
-
-But according to the discussion, research on breaks showed scrolling was not equivalent to a restorative break; the interview contrasts it with things such as going outside or being in nature.
-
-So: Break ≠ stimulation.
-
-A useful break might be:
-- 🚶 Walk
-- 🌳 Go outside
-- 💧 Drink water
-- 🧘 Sit quietly
-- 😌 Close your eyes
-- 🌬️ Breathe
-- ☀️ Get some natural environment exposure
-
-The goal is recovery, not another stream of information.
-
-18. BOREDOM IS PRODUCTIVE
-
-This is something people underestimate.
-
-Raj asks: How do successful people get incredible ideas?
-Dr. Sahar's answer: Be bored.
-
-When you're constantly consuming (TikTok → Instagram → YouTube → WhatsApp → email → music → notifications...), your brain has almost no empty space.
-
-The interview argues that creating space for boredom gives your own thoughts room to emerge.
-
-Try this:
-- Take a walk without your phone.
-- Sit somewhere for 10 minutes.
-- Don't consume anything.
-- Let your brain wander.
-
-You may discover: "Oh! I should actually do this..."
-
-19. THE PHONE PROBLEM IS BIGGER THAN NOTIFICATIONS
-
-This is probably the most shocking experiment in the episode.
-
-The discussion describes a study where participants performed cognitive tasks under different phone-placement conditions:
-- In another room
-- Put away in a pocket/bag
-- Visible on the table
-
-Even though the phone was turned off, performance was significantly worse when the phone remained visible.
-
-Meaning: You don't necessarily have to use the phone for it to compete for attention. Its mere presence can become an attentional cue.
-
-20. YOUR PHONE SHOULD HAVE A "PARKING LOT"
-
-Dr. Sahar's recommendation when doing serious work:
-Put the phone somewhere you cannot see it.
-
-❌ NOT: Face down beside laptop, under your notebook, or in your pocket while checking it.
-✅ INSTEAD: Another room, drawer, bag away from workspace, or dedicated phone box.
-
-The interview explicitly recommends a "parking lot" or box where you put the phone out of sight.
-
-21. DIGITAL HYGIENE 🧼📱
-
-DEFINITION: Digital Hygiene
-Having a healthy relationship with digital tools and notifications.
-
-Bad digital hygiene:
-Phone beside you, WhatsApp notifications, Instagram notifications, Email popping up, Slack messages, Multiple browser tabs, Apple Watch notifications, Constant checking.
-
-The interview identifies poor digital hygiene as a major productivity problem.
-
-22. YOUR BRAIN DOESN'T MULTITASK WELL
-
-People often say: "I'm good at multitasking."
-But the episode demonstrates the cost of switching attention.
-
-Raj completes one task in approximately: 17.72 seconds
-Then when he has to alternate between tasks: 41.35 seconds
-
-That's more than double the time in the demonstration.
-
-Lesson: Task switching has a cost. You pay in Time, Energy, and Attention.
-
-23. THE CITY-MAP MODEL OF YOUR BRAIN 🏙️
-
-Dr. Sahar creates a simplified "city" analogy for important brain networks involved in performance:
-
-| Network / Structure | Analogy | Primary Role |
-| :--- | :--- | :--- |
-| Central Executive Network (CEN) | 🏛️ City Hall (CEO) | Goal-directed thinking, focus, execution |
-| Default Mode Network (DMN) | 🎬 Story Studio | Identity, personal narrative, memories, self-story |
-| Dorsal Attention Network | 🔦 Watchtower | Spotlight that directs intentional focus |
-| Amygdala | 🚨 Alarm Tower | Emergency threat detection pulling attention away |
-| Salience Network | 📡 Dispatch Center | Detects important cues ("LOOK OVER HERE!") |
-
-This simplified brain-city model is explicitly presented in the transcript as a way of understanding goal-directed attention and distraction.
-
-24. NOW LOOK AT YOUR WORKSPACE
-
-Suppose you're trying to study Chapter 5.
-- Executive system says: "Let's study."
-- Attention system points toward: Book.
-- Suddenly: PING! WhatsApp → Attention shifts.
-- Email pops up → Attention shifts.
-- Instagram alert → Attention shifts.
-
-Your problem isn't necessarily: "I can't focus."
-Your environment is continuously asking your brain to redirect attention.
-
-25. DON'T TRY TO "TURN OFF" YOUR BRAIN
-
-You can't tell your brain: "Don't notice distractions." The brain is designed to detect potentially important things.
-
-Instead: Control the environment. Don't fight biology. Design around it.
-
-Bad: Phone visible, notifications ON, 15 tabs open, watch alerts active.
-Good: Phone away, notifications off, only necessary tabs, single task focus, defined work period.
-
-26. MORNING PHONE USE CAN STEAL YOUR ATTENTION
-
-The interview recommends avoiding your phone for roughly the first 15 minutes after waking.
-
-Why?
-Because instead of allowing your own mind to establish: "What matters today?", you immediately let the outside world tell you where to look (News, Messages, Social Media).
-
-27. YOUR FIRST 15 MINUTES MATTER
-
-Instead of: Wake → Phone → Instagram → WhatsApp → News
-Try: Wake → Water → Bathroom → Sit quietly → Think → Plan → Start
-
-Ask:
-1. What matters today?
-2. What is my #1 task?
-3. What kind of person am I becoming?
-4. What's one thing I must finish?
-
-This gives your brain a direction before the internet gives it one.
-
-28. DOPAMINE ≠ "PLEASURE CHEMICAL"
-
-The interview discusses dopamine in the context of motivation.
-
-Example:
-You're thirsty → Need → Dopamine/Motivation → Action → Water → Need satisfied.
-
-Dopamine helps recruit behavior toward satisfying a need.
-Important question: What are you repeatedly training your brain to move toward?
-
-29. THE PROBLEM WITH EMPTY REWARDS
-
-Work deadline → stress → Instagram → temporary escape → deadline still there → guilt → more stress.
-
-You got stimulation, but not resolution.
-
-Satisfying an actual need differs from behaviors that temporarily distract you without solving the underlying issue.
-
-30. THE MOST POWERFUL PRODUCTIVITY FORMULA FROM THE VIDEO
-
-IDENTITY → GOAL → IMPLEMENTATION INTENTION → ENVIRONMENT DESIGN → FOCUS → REPEATED ACTION → NEURAL PATHWAY STRENGTHENS → NEW HABIT → NEW IDENTITY
-
-31. WHAT ULTRA-SUCCESSFUL PEOPLE DO DIFFERENTLY
-
-They don't have magical brains; they make different choices about how they use them:
-- Protect attention
-- Manage energy
-- Create systems
-- Maintain strong beliefs
-- Focus on goals
-- Reduce distractions
-- Repeat useful behaviors
-- Design their environment
-
-32. THE MOST IMPORTANT LESSON FOR YOU
-
-IMPORTANT: Biological Law of Productivity
-STOP TRYING TO WIN AGAINST YOUR BRAIN. DESIGN YOUR LIFE SO YOUR BRAIN CAN WIN.
-
-- Don't say: "I'll have more discipline." → Say: "How can I make distraction harder?"
-- Don't say: "I'll focus harder." → Say: "How can I remove everything competing for my attention?"
-- Don't say: "I'll stop scrolling." → Say: "What emotion triggers my scrolling, and what's my replacement behavior?"
-- Don't say: "I'll become successful." → Say: "What identity, behavior and environment would the successful version of me have?"
-
-🎯 YOUR PRACTICAL ACTION PLAN
-
-EVERY MORNING ☀️
-First 15 minutes — NO PHONE
-Write:
-1. Who am I becoming? ("I am a focused person who keeps promises to myself.")
-2. What is my #1 goal today? ("Complete ______.")
-3. What is my most important action? ("I will ______.")
-
-DURING DEEP WORK 🧠
-- Rule 1: 📱 Phone out of sight
-- Rule 2: 🔕 Notifications OFF
-- Rule 3: 💻 Only necessary tabs
-- Rule 4: 🎯 One task at a time
-- Rule 5: ⏱️ Work in a defined block
-
-WHEN YOU FEEL THE URGE TO SCROLL 📱
-Use: PAUSE → IDENTIFY → REPLACE
-1. PAUSE: Stop for 60 seconds.
-2. IDENTIFY: "What am I feeling?" (bored, stressed, tired, overwhelmed, lonely).
-3. REPLACE: Do something tiny (60s breathing, 2-min walk, water, close eyes). Then decide.`;
-
-    // Content Parser and Renderer
-    function parseAndRenderMarkdown(text) {
-      const container = document.getElementById('main-content');
-      const lines = text.split('\n');
-      let html = '';
-      let inList = false;
-      let listType = '';
-      let inTable = false;
-      let tableHeaderDone = false;
-
-      function closeList() {
-        if (inList) {
-          html += listType === 'ul' ? '</ul>\n' : '</ol>\n';
-          inList = false;
-        }
+    const studySessions = [
+      { id: 1, topic: "Self-introduction + HR questions", time: "40 min" },
+      { id: 2, topic: "Networking fundamentals", time: "90 min" },
+      { id: 3, topic: "Computer hardware + Windows", time: "60 min" },
+      { id: 4, topic: "Troubleshooting + CMD", time: "45 min" },
+      { id: 5, topic: "Security, backup + ERP", time: "45 min" },
+      { id: 6, topic: "Mock interview", time: "45 min" }
+    ];
+
+    const cmdCommands = [
+      "ipconfig",
+      "ipconfig /all",
+      "ipconfig /flushdns",
+      "ping 127.0.0.1",
+      "ping 8.8.8.8",
+      "ping google.com",
+      "hostname",
+      "whoami",
+      "nslookup google.com",
+      "tracert google.com",
+      "sfc /scannow",
+      "netdom resetpwd"
+    ];
+
+    const networkingTerms = [
+      ["LAN", "Local Area Network"],
+      ["WAN", "Wide Area Network"],
+      ["IP", "Internet Protocol"],
+      ["DNS", "Domain Name System"],
+      ["DHCP", "Dynamic Host Configuration Protocol"],
+      ["MAC", "Media Access Control"],
+      ["TCP", "Transmission Control Protocol"],
+      ["UDP", "User Datagram Protocol"],
+      ["VPN", "Virtual Private Network"],
+      ["ISP", "Internet Service Provider"]
+    ];
+
+    const commonPorts = [
+      ["Port 20 / 21", "FTP (File Transfer)"],
+      ["Port 22", "SSH (Secure Shell)"],
+      ["Port 25", "SMTP (Email Sending)"],
+      ["Port 53", "DNS (Domain Name System)"],
+      ["Port 67 / 68", "DHCP (67 Server / 68 Client)"],
+      ["Port 80", "HTTP (Web Traffic)"],
+      ["Port 443", "HTTPS (Encrypted Web)"],
+      ["Port 3389", "RDP (Remote Desktop)"]
+    ];
+
+    const qaDatabase = [
+      // ================= HR & ROLES =================
+      {
+        id: "hr-1",
+        category: "HR & Roles",
+        priority: true,
+        q: "Tell me about yourself.",
+        a: `
+          <p><strong>Prepared Script (Practice 5–10 times; speak slowly and naturally):</strong></p>
+          <p>"Good morning, sir.</p>
+          <p>My name is Ash. I have completed my Bachelor of Computer Applications (BCA) from SRK Institute of Management and Computer Education, Bhuj.</p>
+          <p>I have completed two internships. My first internship was in Full Stack Web Development at Welspun Living Limited, and my second was as a PHP Developer Intern at Index Solution.</p>
+          <p>During these internships, I worked with HTML, CSS, JavaScript, PHP, MySQL, database operations and debugging.</p>
+          <p>I have a good interest in computers and technology. I am interested in developing my career in the IT field, especially in IT support, troubleshooting and system administration.</p>
+          <p>I am a quick learner and always willing to learn new technologies."</p>
+        `
+      },
+      {
+        id: "hr-2",
+        category: "HR & Roles",
+        priority: true,
+        q: "What are your roles and responsibilities as Desktop L1 Support?",
+        a: `
+          <ul>
+            <li>Handling ServiceNow tickets (<strong>8–10 per day</strong>)</li>
+            <li>Hardware &amp; software troubleshooting</li>
+            <li>OS installation and configuration</li>
+            <li>Outlook configuration (O365)</li>
+            <li>Network printer troubleshooting</li>
+            <li>Basic Active Directory (AD) support (password reset, account unlock)</li>
+            <li>Domain joining</li>
+            <li>Remote support when required</li>
+            <li>Supporting around <strong>100 users</strong></li>
+          </ul>
+        `
+      },
+      {
+        id: "hr-3",
+        category: "HR & Roles",
+        priority: false,
+        q: "Why do you want to join as an IT Executive?",
+        a: `
+          <p>I have completed my BCA and have practical experience in the IT field through my internships. I want to expand my knowledge beyond web development and gain experience in computer systems, networking, IT support and infrastructure.</p>
+          <p>I believe this position will help me develop my technical skills and build a long-term career in IT.</p>
+        `
+      },
+      {
+        id: "hr-4",
+        category: "HR & Roles",
+        priority: false,
+        q: "You have web development experience. Why do you want an IT support job?",
+        a: `
+          <p>My BCA gave me a foundation in computer applications and technology. My internships helped me understand software and databases. Now I also want to develop practical knowledge of hardware, networking and IT infrastructure. I see this as an opportunity to grow in the broader IT field.</p>
+        `
+      },
+      {
+        id: "hr-5",
+        category: "HR & Roles",
+        priority: false,
+        q: "What are your strengths and weaknesses?",
+        a: `
+          <p><strong>Strengths:</strong> I am a quick learner, responsible, patient while solving problems, and willing to learn from experienced people.</p>
+          <p><strong>Weakness:</strong> I am still improving my practical knowledge of networking and IT infrastructure. I have started learning the fundamentals and working on improving my knowledge.</p>
+        `
+      },
+      {
+        id: "hr-6",
+        category: "HR & Roles",
+        priority: false,
+        q: "Why should we hire you?",
+        a: `
+          <p>I have a BCA degree, practical internship experience and a good foundation in computer applications, programming and databases. I am willing to learn the company's systems and processes, and I will give my best to handle the responsibilities of this role.</p>
+        `
+      },
+      {
+        id: "hr-7",
+        category: "HR & Roles",
+        priority: false,
+        q: "Do you have 2–4 years of experience?",
+        a: `
+          <p>I have completed my BCA and have internship experience at Welspun Living and Index Solution. I don't have 2–4 years of full-time IT infrastructure experience, but I do have practical exposure to software development and databases. I am interested in understanding your expectations for this position.</p>
+        `
+      },
+
+      // ================= ITSM & TICKETING =================
+      {
+        id: "itsm-1",
+        category: "ITSM & Ticketing",
+        priority: true,
+        q: "What are Ticketing tools?",
+        a: `
+          <p>Software used to log, track, manage, and resolve IT issues and service requests.</p>
+          <p><strong>Examples:</strong> ServiceNow, Jira Service Management, Zendesk, Freshservice.</p>
+        `
+      },
+      {
+        id: "itsm-2",
+        category: "ITSM & Ticketing",
+        priority: true,
+        q: "Incident vs Service Request — definition with example?",
+        a: `
+          <ul>
+            <li><strong>Incident:</strong> An unplanned interruption to an IT service or a reduction in its quality.<br><em>Example:</em> "My email isn't working."</li>
+            <li><strong>Service Request:</strong> A formal request from a user for something that is part of normal service delivery.<br><em>Example:</em> "I need a new mouse."</li>
+          </ul>
+        `
+      },
+      {
+        id: "itsm-3",
+        category: "ITSM & Ticketing",
+        priority: true,
+        q: "What is SLA (Service Level Agreement)? Definition and types?",
+        a: `
+          <p><strong>Definition:</strong> Service Level Agreement — a contract between a service provider and a customer that defines the level of service expected.</p>
+          <p><strong>Types:</strong> Often defined by <strong>Response Time</strong> (time to acknowledge/assign) and <strong>Resolution Time</strong> (time to fix/resolve).</p>
+        `
+      },
+
+      // ================= ACTIVE DIRECTORY & DOMAIN =================
+      {
+        id: "ad-1",
+        category: "Active Directory & Domain",
+        priority: true,
+        q: "What is Active Directory (AD)?",
+        a: `
+          <p>Active Directory (AD) in Windows Server is a centralized database and directory service that manages users, computers, groups, and security/access permissions across a network.</p>
+          <p>It handles <strong>authentication</strong> (verifying identity) and <strong>authorization</strong> (granting resource access), allowing IT admins to manage complex IT infrastructures efficiently.</p>
+        `
+      },
+      {
+        id: "ad-2",
+        category: "Active Directory & Domain",
+        priority: true,
+        q: "What is a Domain vs a Workgroup?",
+        a: `
+          <ul>
+            <li><strong>Domain (Windows/Active Directory):</strong> A logical, centrally managed network environment of computers, users, and resources sharing a common security database where users authenticate and access organizational resources.</li>
+            <li><strong>Workgroup:</strong> A peer-to-peer Windows network arrangement without centralized domain management.</li>
+          </ul>
+        `
+      },
+      {
+        id: "ad-3",
+        category: "Active Directory & Domain",
+        priority: true,
+        q: "What are the step-by-step methods to join a Windows host to a Domain?",
+        a: `
+          <p><strong>Quick Summary Steps:</strong></p>
+          <ol>
+            <li>Open System Properties → Click Change settings → Select Domain → Enter domain name → Enter domain credentials → Restart system.</li>
+          </ol>
+          <p><strong>Detailed GUI Steps (Most Common):</strong></p>
+          <ol>
+            <li><strong>Access System Properties:</strong> Right-click <em>This PC</em> (or My Computer) → <em>Properties</em> (or <em>Settings &gt; System &gt; About &gt; Rename this PC (Advanced) / Domain or workgroup</em>, or <em>Control Panel &gt; System and Security &gt; System</em>).</li>
+            <li><strong>Open Computer Name/Domain Changes:</strong> Click <em>Change settings</em> → In System Properties dialog, go to <em>Computer Name</em> tab → Click <em>Change...</em></li>
+            <li><strong>Select Domain &amp; Enter Name:</strong> Under "Member of," select the <strong>Domain</strong> radio button and type the full domain name (e.g., <code>yourdomain.local</code>, <code>contoso.com</code>) → Click <em>OK</em>.</li>
+            <li><strong>Provide Domain Credentials:</strong> In the Windows Security dialog, enter the username and password of a domain account with permissions to join computers to the domain → Click <em>OK</em>.</li>
+            <li><strong>Confirmation &amp; Restart:</strong> Click <em>OK</em> on the welcome message and restart the computer immediately for changes to take effect.</li>
+          </ol>
+        `
+      },
+      {
+        id: "ad-4",
+        category: "Active Directory & Domain",
+        priority: true,
+        q: "What is Trust Relationship Error ('The trust relationship between this workstation and domain failed') and how do you fix it?",
+        a: `
+          <p><strong>Definition / Cause:</strong> Occurs when a computer account's secure channel to the domain controller is broken due to a system password mismatch with the domain controller, preventing the computer from authenticating with the domain.</p>
+          <p><strong>Fix Method 1 (Standard Rejoin):</strong></p>
+          <ol>
+            <li>Log in using a local administrator account.</li>
+            <li>Remove the system from the domain and add it to a <strong>Workgroup</strong>.</li>
+            <li>Restart the computer.</li>
+            <li>Rejoin the system to the <strong>Domain</strong> and restart again.</li>
+          </ol>
+          <p><strong>Fix Method 2 (CLI / AD Reset):</strong> Reset the computer account password in Active Directory and run <code>netdom resetpwd</code> locally or use PowerShell.</p>
+        `
+      },
+
+      // ================= NETWORKING =================
+      {
+        id: "net-1",
+        category: "Networking",
+        priority: true,
+        q: "What is a Computer Network, LAN, and WAN?",
+        a: `
+          <ul>
+            <li><strong>Computer Network:</strong> A group of computers and devices connected together to share information, files, printers, and internet access.</li>
+            <li><strong>LAN (Local Area Network):</strong> Connects computers and devices within a limited area, such as an office, home, or building.</li>
+            <li><strong>WAN (Wide Area Network):</strong> Connects networks across large geographical areas. The <strong>Internet</strong> is the biggest example.</li>
+          </ul>
+        `
+      },
+      {
+        id: "net-2",
+        category: "Networking",
+        priority: true,
+        q: "What is an IP Address, Subnet Mask, Default Gateway, and MAC Address?",
+        a: `
+          <ul>
+            <li><strong>IP Address:</strong> A unique logical address used to identify a device on a network and communicate with other devices (e.g., <code>192.168.1.10</code>).</li>
+            <li><strong>Subnet Mask:</strong> Divides an IP address into network and host portions to identify which devices belong to the same network (e.g., <code>255.255.255.0</code>).</li>
+            <li><strong>Default Gateway:</strong> The device (usually a router) that forwards traffic from a local network to other networks.</li>
+            <li><strong>MAC Address:</strong> A physical hardware address associated with a network interface card (NIC), used for communication within a local network.</li>
+          </ul>
+        `
+      },
+      {
+        id: "net-3",
+        category: "Networking",
+        priority: true,
+        q: "Private IP vs Public IP & Static IP vs Dynamic IP?",
+        a: `
+          <ul>
+            <li><strong>Private IP:</strong> Used within local networks (homes/offices); not directly routable over the public internet. Examples: <code>192.168.1.10</code>, <code>10.0.0.5</code>, <code>172.16.0.10</code>.</li>
+            <li><strong>Public IP:</strong> Identifies a network or device on the internet and is globally routable.</li>
+          </ul>
+          <table class="comp-table">
+            <thead><tr><th>Static IP</th><th>Dynamic IP</th></tr></thead>
+            <tbody>
+              <tr><td>Manually configured or reserved</td><td>Automatically assigned (via DHCP)</td></tr>
+              <tr><td>Usually stays the same</td><td>Can change over time</td></tr>
+              <tr><td>Useful for servers and network devices</td><td>Common for employee computers</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: "net-4",
+        category: "Networking",
+        priority: true,
+        q: "What is DNS (Domain Name System)?",
+        a: `
+          <p><strong>DNS (Domain Name System)</strong> translates human-readable domain names (like <code>google.com</code>) into numerical IP addresses that computers use to locate and communicate with each other over the internet.</p>
+          <p>Uses <strong>Port 53</strong>.</p>
+        `
+      },
+      {
+        id: "net-5",
+        category: "Networking",
+        priority: true,
+        q: "What is DHCP and what is the DORA Process?",
+        a: `
+          <p><strong>DHCP (Dynamic Host Configuration Protocol)</strong> automatically assigns network configuration to client systems: <strong>IP Address, Subnet Mask, Default Gateway, and DNS Server</strong>.</p>
+          <p><strong>Port Numbers:</strong> Server → <code>67</code> | Client → <code>68</code></p>
+          <p><strong>DORA Process (4 Steps):</strong></p>
+          <ol>
+            <li><strong>D – Discover:</strong> Client broadcasts a request to find a DHCP server.</li>
+            <li><strong>O – Offer:</strong> DHCP server offers an available IP address.</li>
+            <li><strong>R – Request:</strong> Client requests the offered IP address.</li>
+            <li><strong>A – Acknowledge:</strong> Server confirms and assigns the IP address.</li>
+          </ol>
+        `
+      },
+      {
+        id: "net-6",
+        category: "Networking",
+        priority: true,
+        q: "What is the difference between Hub, Switch, and Router (with OSI Layers)?",
+        a: `
+          <ul>
+            <li><strong>Hub (OSI Layer 1 – Physical Layer):</strong> Broadcasts incoming data signals to all connected ports without filtering.</li>
+            <li><strong>Switch (OSI Layer 2 – Data Link Layer):</strong> Connects multiple devices within a LAN and forwards Ethernet frames specifically to the destination device using <strong>MAC addresses</strong>.</li>
+            <li><strong>Router (OSI Layer 3 – Network Layer):</strong> Connects different networks (e.g., office LAN to the Internet) and routes packets using <strong>IP addresses</strong>.</li>
+          </ul>
+        `
+      },
+      {
+        id: "net-7",
+        category: "Networking",
+        priority: false,
+        q: "What is TCP/IP and what is the difference between TCP and UDP?",
+        a: `
+          <p><strong>TCP/IP:</strong> A suite of communication protocols used to connect devices and exchange data over networks (IP handles addressing and routing packets).</p>
+          <ul>
+            <li><strong>TCP (Transmission Control Protocol):</strong> Connection-oriented; provides reliable, ordered data delivery.</li>
+            <li><strong>UDP (User Datagram Protocol):</strong> Connectionless; lower overhead and faster, without guaranteed delivery.</li>
+          </ul>
+        `
+      },
+      {
+        id: "net-8",
+        category: "Networking",
+        priority: false,
+        q: "What is a Network Port, HTTP vs HTTPS, and Firewall?",
+        a: `
+          <ul>
+            <li><strong>Network Port:</strong> A logical communication endpoint used by applications and services (e.g., 20/21 FTP, 22 SSH, 25 SMTP, 53 DNS, 80 HTTP, 443 HTTPS, 3389 RDP).</li>
+            <li><strong>HTTP vs HTTPS:</strong> HTTP transfers web data without encryption; HTTPS uses TLS encryption to protect communication between browser and website.</li>
+            <li><strong>Firewall:</strong> A security system that monitors and controls incoming and outgoing network traffic based on security rules.</li>
+          </ul>
+        `
+      },
+      {
+        id: "net-9",
+        category: "Networking",
+        priority: false,
+        q: "What is Wi-Fi, Access Point, and 2.4 GHz vs 5 GHz Wi-Fi?",
+        a: `
+          <p><strong>Wi-Fi:</strong> Wireless networking technology allowing devices to connect to a local network without physical cables.</p>
+          <p><strong>Access Point (AP):</strong> A device that connects to a wired network (router/switch) and converts the wired signal into a Wi-Fi signal to create a wireless local area network (WLAN).</p>
+          <table class="comp-table">
+            <thead><tr><th>2.4 GHz Wi-Fi</th><th>5 GHz Wi-Fi</th></tr></thead>
+            <tbody>
+              <tr><td>Longer range</td><td>Shorter range</td></tr>
+              <tr><td>Better wall penetration</td><td>Less wall penetration</td></tr>
+              <tr><td>More interference in busy environments</td><td>Often less interference</td></tr>
+              <tr><td>Lower potential speeds</td><td>Higher potential speeds</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: "net-10",
+        category: "Networking",
+        priority: false,
+        q: "What is Straight Network Cable vs Crossover, Network Topology, Packet Loss & 'Request timed out'?",
+        a: `
+          <ul>
+            <li><strong>Straight Cable:</strong> A twisted-pair CAT5/CAT6 cable with RJ-45 connectors having the same pinout at both ends, used to connect unlike devices (e.g., PC to switch/hub/router).</li>
+            <li><strong>Network Topology:</strong> How devices are arranged and connected in a network (Examples: Star, Bus, Ring, Mesh).</li>
+            <li><strong>Packet Loss:</strong> Occurs when data packets fail to reach their destination, causing slow connections, interruptions, and poor call quality.</li>
+            <li><strong>"Request timed out" in Ping:</strong> Means no ping response was received within the allowed time—caused by network problems, packet loss, device unavailability, or firewall restrictions.</li>
+          </ul>
+        `
+      },
+      {
+        id: "net-11",
+        category: "Networking",
+        priority: false,
+        q: "What is a Console Cable and how do you connect & access a Switch via Console Cable?",
+        a: `
+          <p><strong>Console Cable:</strong> A specialized serial cable (often RJ-45 to DB-9 or USB) used to establish a direct, out-of-band management connection to network devices like switches and routers.</p>
+          <p><strong>Connection &amp; Access Steps:</strong></p>
+          <ol>
+            <li>Connect the <strong>RJ-45</strong> end to the <strong>Console port</strong> on the switch and the <strong>DB-9 / USB</strong> end to the management PC/laptop.</li>
+            <li>Open a terminal emulation program on the PC (e.g., <strong>PuTTY, Tera Term, SecureCRT</strong>).</li>
+            <li>Configure serial parameters: correct <strong>COM port</strong>, Baud rate = <code>9600</code>, Data bits = <code>8</code>, Parity = <code>None</code>, Stop bits = <code>1</code>, Flow control = <code>None</code>.</li>
+            <li>Open the connection to access the switch's Command-Line Interface (CLI).</li>
+          </ol>
+        `
+      },
+
+      // ================= WINDOWS & OS =================
+      {
+        id: "win-1",
+        category: "Windows & OS",
+        priority: true,
+        q: "What is an Operating System and what is the difference between Windows 10 and Windows 11?",
+        a: `
+          <p><strong>Operating System (OS):</strong> System software that manages computer hardware and software resources (Examples: Windows, Linux, macOS).</p>
+          <p><strong>Windows 10 vs Windows 11:</strong></p>
+          <ul>
+            <li><strong>UI/UX:</strong> Windows 11 has a redesigned centered Start Menu &amp; taskbar, rounded corners, and Snap Layouts/Groups.</li>
+            <li><strong>Performance:</strong> Windows 11 offers improved resource management and performance for modern tasks.</li>
+            <li><strong>Security &amp; Hardware Requirements:</strong> Windows 11 enforces stricter hardware requirements including <strong>TPM 2.0</strong>, <strong>Secure Boot</strong> by default, and specific supported CPU generations.</li>
+            <li><strong>Android App Support:</strong> Windows 11 supports Android apps via Amazon Appstore (WSA).</li>
+          </ul>
+        `
+      },
+      {
+        id: "win-2",
+        category: "Windows & OS",
+        priority: false,
+        q: "Difference between 32-bit and 64-bit Windows?",
+        a: `
+          <table class="comp-table">
+            <thead><tr><th>32-bit Windows</th><th>64-bit Windows</th></tr></thead>
+            <tbody>
+              <tr><td>Supports up to 4GB RAM max</td><td>Supports more than 4GB RAM</td></tr>
+              <tr><td>Narrower data operations / lower performance</td><td>Wider data operations / better performance</td></tr>
+              <tr><td>Used on older systems</td><td>Standard for modern systems</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: "win-3",
+        category: "Windows & OS",
+        priority: true,
+        q: "What is the Windows OS Installation Process?",
+        a: `
+          <ol>
+            <li>Boot from bootable USB</li>
+            <li>Select language, time, and keyboard preferences</li>
+            <li>Click <strong>Install Now</strong></li>
+            <li>Select <strong>Custom installation</strong></li>
+            <li>Create or select the target partition</li>
+            <li>Format the drive</li>
+            <li>Complete Windows installation</li>
+            <li>Install required device drivers</li>
+            <li>Activate Windows</li>
+            <li>Join the system to the company Domain</li>
+          </ol>
+        `
+      },
+      {
+        id: "win-4",
+        category: "Windows & OS",
+        priority: true,
+        q: "How to fix a Corrupted OS without Data Loss?",
+        a: `
+          <ol>
+            <li>Boot from Windows installation USB</li>
+            <li>Select <strong>Repair your computer</strong></li>
+            <li>Run <strong>Startup Repair</strong></li>
+            <li>Try <strong>System Restore</strong> to revert to a working restore point</li>
+            <li>Open Command Prompt and run <code>sfc /scannow</code> (System File Checker)</li>
+            <li>If still unresolved, reinstall OS without formatting the C: drive (data backup recommended first).</li>
+          </ol>
+        `
+      },
+      {
+        id: "win-5",
+        category: "Windows & OS",
+        priority: true,
+        q: "What is BSOD (Blue Screen of Death) and how do you solve it?",
+        a: `
+          <p><strong>Definition:</strong> Blue Screen of Death — a critical stop error displayed by Windows when a severe system error occurs, forcing a crash and restart. Commonly caused by faulty drivers, failing hardware, or corrupted system files.</p>
+          <p><strong>Solution:</strong></p>
+          <ul>
+            <li>Note and analyze the Stop Code / error message.</li>
+            <li>Check <strong>Event Viewer</strong> logs for critical errors.</li>
+            <li>Boot into <strong>Safe Mode</strong> and update or roll back recently installed drivers.</li>
+            <li>Run memory and disk checks (<code>sfc /scannow</code>).</li>
+            <li>Perform System Restore or Windows Startup Repair if needed.</li>
+          </ul>
+        `
+      },
+      {
+        id: "win-6",
+        category: "Windows & OS",
+        priority: false,
+        q: "What is Windows Partitioning, Formatting, and how do you create a second drive if only C: exists?",
+        a: `
+          <ul>
+            <li><strong>Partitioning:</strong> Dividing a physical hard disk into multiple logical drives (like C:, D:, E:) to separate the OS from user data.</li>
+            <li><strong>Formatting:</strong> Preparing a partition/volume with a file system (like NTFS) so it can store files.</li>
+          </ul>
+          <p><strong>Steps to Create a Second Drive (Using Disk Management):</strong></p>
+          <ol>
+            <li>Open <strong>Disk Management</strong>.</li>
+            <li>Right-click the <strong>C: drive</strong> and select <strong>Shrink Volume</strong>.</li>
+            <li>Enter the size and click Shrink.</li>
+            <li>Right-click the Unallocated space → select <strong>New Simple Volume</strong>.</li>
+            <li>Follow the wizard, assign a drive letter, format it, and finish.</li>
+          </ol>
+        `
+      },
+      {
+        id: "win-7",
+        category: "Windows & OS",
+        priority: false,
+        q: "File System: NTFS vs FAT32 & Partitioning Schemes: MBR vs GPT?",
+        a: `
+          <p><strong>File System:</strong> The method and data structure an OS uses to control how data is stored and retrieved on a disk.</p>
+          <ul>
+            <li><strong>NTFS (New Technology File System):</strong> Standard for modern Windows. Supports large file/partition sizes, file permissions, encryption, compression, and journaling.</li>
+            <li><strong>FAT32 (File Allocation Table 32):</strong> Older, simpler, high cross-platform compatibility (USB drives). Limited to <strong>4GB max file size</strong> and <strong>2TB partition size</strong>; lacks security permissions.</li>
+          </ul>
+          <p><strong>MBR vs GPT:</strong></p>
+          <ul>
+            <li><strong>MBR (Master Boot Record):</strong> Older scheme; supports up to <strong>4 primary partitions</strong> and disk sizes up to <strong>2TB</strong>. Used with Legacy BIOS.</li>
+            <li><strong>GPT (GUID Partition Table):</strong> Modern, robust scheme; supports virtually unlimited partitions, disks larger than 2TB, and is required for <strong>UEFI booting</strong> and <strong>BitLocker</strong>.</li>
+          </ul>
+        `
+      },
+      {
+        id: "win-8",
+        category: "Windows & OS",
+        priority: false,
+        q: "Basic Disk vs Dynamic Disk & Pagefile (Virtual Memory)?",
+        a: `
+          <table class="comp-table">
+            <thead><tr><th>Basic Disk</th><th>Dynamic Disk</th></tr></thead>
+            <tbody>
+              <tr><td>Normal/default disk type</td><td>Advanced disk type</td></tr>
+              <tr><td>Supports standard partitions</td><td>Supports dynamic volume types</td></tr>
+              <tr><td>Simple configuration</td><td>Used for RAID &amp; advanced features</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Pagefile:</strong> A hidden system file on the storage drive acting as virtual memory—an extension of RAM used by Windows to temporarily store data from RAM that hasn't been used recently. Usually managed automatically by Windows (manual custom size is typically 1.5x–2x RAM if needed).</p>
+        `
+      },
+      {
+        id: "win-9",
+        category: "Windows & OS",
+        priority: false,
+        q: "Essential Windows Admin Utilities: Safe Mode, Event Viewer, Device Manager, Task Manager, Remote Desktop, Windows Update?",
+        a: `
+          <ul>
+            <li><strong>Safe Mode:</strong> Starts Windows with a minimal set of drivers and services to diagnose and fix issues.</li>
+            <li><strong>Event Viewer:</strong> Displays Windows system, application, and security logs for troubleshooting errors.</li>
+            <li><strong>Device Manager:</strong> Utility to view, update, disable, or troubleshoot hardware devices and their drivers.</li>
+            <li><strong>Task Manager:</strong> Monitors running apps/processes, CPU, RAM, disk, and network usage, and ends unresponsive tasks.</li>
+            <li><strong>Remote Desktop (RDP):</strong> Allows an admin/user to connect to and control another computer remotely over a network (Port 3389).</li>
+            <li><strong>Windows Update:</strong> Delivers OS feature updates, security patches, bug fixes, and driver updates.</li>
+          </ul>
+        `
+      },
+
+      // ================= HARDWARE & BIOS =================
+      {
+        id: "hw-1",
+        category: "Hardware & BIOS",
+        priority: true,
+        q: "Legacy BIOS vs UEFI & What is POST?",
+        a: `
+          <p><strong>BIOS / UEFI:</strong> Firmware interfaces on the motherboard that initialize hardware components and start the OS boot process.</p>
+          <p><strong>POST (Power-On Self-Test):</strong> Diagnostic check run by firmware during startup to verify essential hardware before booting the OS.</p>
+          <table class="comp-table">
+            <thead><tr><th>Legacy BIOS</th><th>UEFI</th></tr></thead>
+            <tbody>
+              <tr><td>Older firmware interface</td><td>Modern extensible firmware</td></tr>
+              <tr><td>Uses MBR partition scheme</td><td>Uses GPT partition scheme</td></tr>
+              <tr><td>Slower boot times</td><td>Faster boot times</td></tr>
+              <tr><td>Limited security features</td><td>Supports <strong>Secure Boot</strong> against boot malware</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: "hw-2",
+        category: "Hardware & BIOS",
+        priority: true,
+        q: "RAM vs ROM & What is Cache Memory?",
+        a: `
+          <table class="comp-table">
+            <thead><tr><th>RAM (Random Access Memory)</th><th>ROM (Read Only Memory)</th></tr></thead>
+            <tbody>
+              <tr><td>Temporary memory</td><td>Permanent memory</td></tr>
+              <tr><td>Volatile (clears when power is off)</td><td>Non-volatile (retains data without power)</td></tr>
+              <tr><td>Stores active running data &amp; apps</td><td>Stores firmware</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Cache Memory:</strong> Small, ultra-high-speed memory located inside/near the CPU that stores frequently accessed instructions and data to speed up processing.</p>
+        `
+      },
+      {
+        id: "hw-3",
+        category: "Hardware & BIOS",
+        priority: true,
+        q: "Difference between SATA HDD, SSD, and NVMe?",
+        a: `
+          <table class="comp-table">
+            <thead><tr><th>SATA HDD (Hard Disk Drive)</th><th>SSD (Solid State Drive)</th></tr></thead>
+            <tbody>
+              <tr><td>Uses magnetic spinning disks &amp; moving mechanical parts</td><td>Uses flash memory with no moving parts</td></tr>
+              <tr><td>Slower read/write &amp; slow boot time</td><td>Very fast read/write &amp; fast boot time</td></tr>
+              <tr><td>Makes mechanical noise</td><td>Silent operation</td></tr>
+              <tr><td>Cheaper per GB</td><td>More expensive per GB</td></tr>
+              <tr><td>Less durable (mechanical damage possible)</td><td>More durable</td></tr>
+              <tr><td>Higher power consumption</td><td>Lower power consumption</td></tr>
+            </tbody>
+          </table>
+          <p><strong>NVMe (Non-Volatile Memory Express):</strong> A high-speed storage protocol used by modern SSDs over PCIe, offering faster speeds than SATA SSDs.</p>
+        `
+      },
+      {
+        id: "hw-4",
+        category: "Hardware & BIOS",
+        priority: false,
+        q: "Core Hardware Components: CPU, Motherboard, GPU, SMPS, UPS, Device Driver?",
+        a: `
+          <ul>
+            <li><strong>CPU (Central Processing Unit):</strong> The "brain" of the computer that executes instructions and processes data.</li>
+            <li><strong>Motherboard:</strong> Main printed circuit board connecting CPU, RAM, storage, and peripheral devices.</li>
+            <li><strong>GPU (Graphics Processing Unit):</strong> Processes graphics, video, and visual rendering.</li>
+            <li><strong>SMPS (Switched Mode Power Supply):</strong> Converts electrical power into voltages required by computer components.</li>
+            <li><strong>UPS (Uninterruptible Power Supply):</strong> Provides temporary backup power during electricity interruptions.</li>
+            <li><strong>Device Driver:</strong> Software that allows the operating system to communicate with hardware devices.</li>
+          </ul>
+        `
+      },
+
+      // ================= TROUBLESHOOTING =================
+      {
+        id: "ts-1",
+        category: "Troubleshooting",
+        priority: true,
+        q: "An employee says the internet is not working (or one user has no internet connectivity). What are your troubleshooting steps?",
+        a: `
+          <ol>
+            <li><strong>Check Physical Connection:</strong> Verify LAN cable or Wi-Fi connection status.</li>
+            <li><strong>Check Scope:</strong> Determine if the issue affects one user or multiple users.</li>
+            <li><strong>Verify IP Configuration:</strong> Run <code>ipconfig /all</code> to check IP address, subnet mask, gateway, and DNS.</li>
+            <li><strong>Ping Gateway &amp; DNS:</strong> Ping the default gateway, ping <code>8.8.8.8</code>, and test DNS resolution (<code>ping google.com</code> / <code>nslookup google.com</code>).</li>
+            <li><strong>Flush DNS &amp; Check Proxy:</strong> Run <code>ipconfig /flushdns</code>, check proxy settings, and test another browser/app.</li>
+            <li><strong>Adapter / Restart:</strong> Reset or update network adapter drivers, restart router/PC, or test with another device. Escalate to network team if unresolved.</li>
+          </ol>
+        `
+      },
+      {
+        id: "ts-2",
+        category: "Troubleshooting",
+        priority: true,
+        q: "What would you do if a computer becomes very slow?",
+        a: `
+          <ol>
+            <li><strong>Check Resources:</strong> Open <strong>Task Manager</strong> to inspect CPU, RAM, and Disk usage and close unnecessary/resource-hungry apps.</li>
+            <li><strong>Check Disk Space:</strong> Ensure sufficient free disk space.</li>
+            <li><strong>Disable Startup Programs:</strong> Disable unnecessary startup applications.</li>
+            <li><strong>Scan for Malware:</strong> Run antivirus / antimalware scan.</li>
+            <li><strong>Updates &amp; Optimization:</strong> Keep OS and drivers updated; defragment/optimize drives (for HDDs).</li>
+            <li><strong>Check User Profile:</strong> Consider user profile corruption if the issue is user-specific.</li>
+          </ol>
+        `
+      },
+      {
+        id: "ts-3",
+        category: "Troubleshooting",
+        priority: true,
+        q: "What are the troubleshooting steps when a Network Printer stops working?",
+        a: `
+          <ol>
+            <li><strong>Check Power &amp; Status:</strong> Verify printer power, cables/network connection, and paper/status.</li>
+            <li><strong>Ping Printer IP:</strong> Test network reachability to the printer IP.</li>
+            <li><strong>Check Print Queue &amp; Spooler:</strong> Clear stuck print jobs and restart the print spooler service.</li>
+            <li><strong>Port &amp; Driver:</strong> Check port configuration and reinstall/update printer drivers.</li>
+            <li>Restart printer and computer if needed.</li>
+          </ol>
+        `
+      },
+      {
+        id: "ts-4",
+        category: "Troubleshooting",
+        priority: false,
+        q: "Essential Windows Troubleshooting Commands (ping, ipconfig, tracert, nslookup)?",
+        a: `
+          <ul>
+            <li><code>ipconfig</code> — Displays the Windows computer's IP configuration.</li>
+            <li><code>ipconfig /all</code> — Displays detailed network configuration including IP address, MAC address, DNS, and DHCP information.</li>
+            <li><code>ping google.com</code> — Checks network connectivity between two devices.</li>
+            <li><code>tracert google.com</code> — Shows the route packets take to reach a destination.</li>
+            <li><code>nslookup google.com</code> — Finds DNS information and resolves domain names to IP addresses.</li>
+          </ul>
+        `
+      },
+
+      // ================= SECURITY, BACKUP & INFRA =================
+      {
+        id: "sec-1",
+        category: "Security, Backup & Infra",
+        priority: true,
+        q: "What is Hard Drive Encryption, BitLocker, and TPM?",
+        a: `
+          <ul>
+            <li><strong>Hard Drive Encryption:</strong> Converting data on a hard drive into an unreadable format to protect against unauthorized access.</li>
+            <li><strong>Tools:</strong> <strong>BitLocker</strong> (Windows built-in), <strong>VeraCrypt</strong> (open-source), <strong>FileVault</strong> (macOS).</li>
+            <li><strong>BitLocker Configuration:</strong> Enabled via Control Panel or PowerShell; requires a <strong>TPM chip</strong> or USB startup key, and saves recovery key to AD, Microsoft Account, file, or printout.</li>
+            <li><strong>TPM (Trusted Platform Module):</strong> A secure cryptoprocessor chip designed to secure hardware by integrating cryptographic keys into devices, essential for BitLocker and boot security.</li>
+          </ul>
+        `
+      },
+      {
+        id: "sec-2",
+        category: "Security, Backup & Infra",
+        priority: false,
+        q: "Cybersecurity Basics: Malware, Ransomware, Phishing, Antivirus, 2FA, and VPN?",
+        a: `
+          <ul>
+            <li><strong>Cybersecurity:</strong> Protecting computers, networks, systems, and data from unauthorized access, attacks, and damage.</li>
+            <li><strong>Malware:</strong> Malicious software designed to harm computers, steal information, or disrupt systems (Virus, Ransomware, Spyware, Trojan).</li>
+            <li><strong>Ransomware:</strong> Malicious software that encrypts or blocks access to data and demands payment to restore access.</li>
+            <li><strong>Phishing:</strong> Cyberattack using fake emails, messages, or websites to steal sensitive information.</li>
+            <li><strong>Antivirus:</strong> Software that detects, prevents, and removes malicious software.</li>
+            <li><strong>Two-Factor Authentication (2FA):</strong> Adds a second verification method in addition to a password, such as an authenticator code.</li>
+            <li><strong>VPN (Virtual Private Network):</strong> Creates an encrypted connection over a network to help users securely access private resources.</li>
+          </ul>
+        `
+      },
+      {
+        id: "sec-3",
+        category: "Security, Backup & Infra",
+        priority: true,
+        q: "Data Backup: Full vs Incremental Backup & the 3-2-1 Backup Rule?",
+        a: `
+          <ul>
+            <li><strong>Data Backup:</strong> A separate copy of important data that can be restored if the original data is lost or damaged.</li>
+            <li><strong>Full Backup:</strong> Copies all selected data.</li>
+            <li><strong>Incremental Backup:</strong> Copies changes made since the previous backup.</li>
+            <li><strong>3-2-1 Backup Rule:</strong>
+              <ul>
+                <li><strong>3</strong> copies of important data</li>
+                <li><strong>2</strong> different storage types</li>
+                <li><strong>1</strong> copy stored offsite</li>
+              </ul>
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: "sec-4",
+        category: "Security, Backup & Infra",
+        priority: false,
+        q: "What is ERP and what would you do if ERP stopped working?",
+        a: `
+          <p><strong>ERP (Enterprise Resource Planning):</strong> Software that integrates different business processes, such as inventory, finance, purchasing, production, and operations.</p>
+          <p><strong>If ERP Stops Working:</strong></p>
+          <ol>
+            <li>Identify the issue and check whether it affects one user or multiple users.</li>
+            <li>Check network connection, application login, and error messages.</li>
+            <li>Document the issue and contact the ERP support team if necessary.</li>
+          </ol>
+        `
+      },
+      {
+        id: "sec-5",
+        category: "Security, Backup & Infra",
+        priority: false,
+        q: "Server, Client-Server Architecture, Virtualization (VMware), NAS, and RAID?",
+        a: `
+          <ul>
+            <li><strong>Server &amp; Client-Server Architecture:</strong> A server provides services or resources to client computers that request them.</li>
+            <li><strong>Virtualization &amp; VMware:</strong> Allows multiple virtual machines/environments to run on one physical machine; VMware provides virtualization and cloud infrastructure technologies.</li>
+            <li><strong>NAS (Network Attached Storage):</strong> Storage device connected to a network allowing authorized users to access shared files.</li>
+            <li><strong>RAID (Redundant Array of Independent Disks):</strong> Combines multiple drives for benefits such as redundancy or performance depending on the RAID level.</li>
+          </ul>
+        `
+      }
+    ];
+
+    const STORAGE_KEY = "ash_it_prep_open_v3";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      mastered: [],
+      bookmarked: [],
+      sessionsDone: [],
+      theme: "dark"
+    };
+
+    let activeCategory = "All";
+    let onlyBookmarked = false;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateStats();
+    }
+
+    function init() {
+      if (state.theme === "light") {
+        document.body.classList.add("light-mode");
+        document.getElementById("themeToggle").textContent = "🌙 Dark";
       }
 
-      function closeTable() {
-        if (inTable) {
-          html += '</tbody></table></div>\n';
-          inTable = false;
-          tableHeaderDone = false;
-        }
+      renderTimetable();
+      renderCheatsheets();
+      renderCategories();
+      renderQA();
+      updateStats();
+    }
+
+    function renderTimetable() {
+      const tbody = document.getElementById("timetableBody");
+      tbody.innerHTML = studySessions.map(s => {
+        const checked = state.sessionsDone.includes(s.id) ? "checked" : "";
+        return `
+          <tr>
+            <td><input type="checkbox" class="session-check" ${checked} onchange="toggleSession(${s.id})" /></td>
+            <td><strong>Session ${s.id}</strong></td>
+            <td>${s.topic}</td>
+            <td><span class="badge-pill">${s.time}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function toggleSession(id) {
+      if (state.sessionsDone.includes(id)) {
+        state.sessionsDone = state.sessionsDone.filter(x => x !== id);
+      } else {
+        state.sessionsDone.push(id);
+      }
+      saveState();
+    }
+
+    function renderCheatsheets() {
+      const cmdList = document.getElementById("cmdList");
+      cmdList.innerHTML = cmdCommands.map(cmd => `
+        <div class="cmd-item" onclick="copyCmd('${cmd}', this)" title="Click to copy">
+          <span>${cmd}</span>
+          <span class="copy-tag">Copy</span>
+        </div>
+      `).join("");
+
+      const termsGrid = document.getElementById("termsGrid");
+      termsGrid.innerHTML = networkingTerms.map(([abbr, full]) => `
+        <div class="mini-row"><strong>${abbr}</strong><span>${full}</span></div>
+      `).join("");
+
+      const portsGrid = document.getElementById("portsGrid");
+      portsGrid.innerHTML = commonPorts.map(([port, svc]) => `
+        <div class="mini-row"><strong>${port}</strong><span>${svc}</span></div>
+      `).join("");
+    }
+
+    function copyCmd(cmd, el) {
+      navigator.clipboard.writeText(cmd);
+      const tag = el.querySelector(".copy-tag");
+      tag.textContent = "Copied!";
+      tag.style.color = "var(--accent-emerald)";
+      setTimeout(() => {
+        tag.textContent = "Copy";
+        tag.style.color = "";
+      }, 1200);
+    }
+
+    function switchCheatTab(tabId, btn) {
+      document.querySelectorAll(".cheat-tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".cheat-content").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(tabId).classList.add("active");
+    }
+
+    function renderCategories() {
+      const categories = ["All", ...new Set(qaDatabase.map(item => item.category))];
+      const container = document.getElementById("categoryPills");
+      container.innerHTML = categories.map(cat => {
+        const count = cat === "All" ? qaDatabase.length : qaDatabase.filter(q => q.category === cat).length;
+        const activeClass = activeCategory === cat ? "active" : "";
+        return `<button class="cat-pill ${activeClass}" onclick="setCategory('${cat}')">${cat} (${count})</button>`;
+      }).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderQA();
+    }
+
+    function toggleBookmarkFilter() {
+      onlyBookmarked = !onlyBookmarked;
+      document.getElementById("btnBookmarkFilter").classList.toggle("active-filter", onlyBookmarked);
+      renderQA();
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      onlyBookmarked = false;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("btnBookmarkFilter").classList.remove("active-filter");
+      renderCategories();
+      renderQA();
+    }
+
+    function getFilteredQuestions() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      return qaDatabase.filter(item => {
+        const matchCat = activeCategory === "All" || item.category === activeCategory;
+        const matchBookmark = !onlyBookmarked || state.bookmarked.includes(item.id);
+        const matchSearch = !query ||
+          item.q.toLowerCase().includes(query) ||
+          item.a.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return matchCat && matchBookmark && matchSearch;
+      });
+    }
+
+    function renderQA() {
+      const list = document.getElementById("qaList");
+      const filtered = getFilteredQuestions();
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state">No matching questions found. Try clearing filters or searching another keyword.</div>`;
+        return;
       }
 
-      for (let i = 0; i < lines.length; i++) {
-        let line = lines[i].trim();
+      list.innerHTML = filtered.map((item, index) => {
+        const isMastered = state.mastered.includes(item.id);
+        const isBookmarked = state.bookmarked.includes(item.id);
+        return `
+          <article class="qa-card ${isMastered ? "mastered" : ""}" id="card-${item.id}">
+            <div class="qa-header">
+              <div class="qa-title-group">
+                <div class="qa-meta">
+                  <span class="tag-cat">${item.category}</span>
+                  ${item.priority ? '<span class="tag-priority">★ High Priority</span>' : ""}
+                </div>
+                <div class="qa-question">${index + 1}. ${item.q}</div>
+              </div>
+              <div class="qa-controls">
+                <button class="icon-btn ${isBookmarked ? "bookmarked" : ""}" title="Bookmark for quick revision" onclick="toggleBookmark('${item.id}')">★</button>
+                <button class="icon-btn ${isMastered ? "done" : ""}" title="Mark as Mastered" onclick="toggleMastered('${item.id}')">✓</button>
+              </div>
+            </div>
+            <div class="qa-body">
+              ${item.a}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
 
-        if (!line) {
-          closeList();
-          closeTable();
-          continue;
-        }
-
-        // Table Detection
-        if (line.startsWith('|') && line.endsWith('|')) {
-          closeList();
-          const cells = line.split('|').slice(1, -1).map(c => c.trim());
-          if (!inTable) {
-            inTable = true;
-            html += '<div class="table-container"><table><thead><tr>';
-            cells.forEach(c => html += `<th>${inlineFormat(c)}</th>`);
-            html += '</tr></thead><tbody>';
-          } else if (line.includes(':---') || line.includes('---')) {
-            // separator line, ignore
-            continue;
-          } else {
-            html += '<tr>';
-            cells.forEach(c => html += `<td>${inlineFormat(c)}</td>`);
-            html += '</tr>';
-          }
-          continue;
-        } else {
-          closeTable();
-        }
-
-        // Special Callout Boxes
-        if (line.startsWith('IMPORTANT:') || line.startsWith('WARNING:') || line.startsWith('TIP:') || line.startsWith('DEFINITION:')) {
-          closeList();
-          let type = 'note';
-          let title = 'IMPORTANT';
-          if (line.startsWith('WARNING:')) { type = 'warning'; title = 'WARNING'; }
-          if (line.startsWith('TIP:')) { type = 'tip'; title = 'TIP'; }
-          if (line.startsWith('DEFINITION:')) { type = 'definition'; title = 'DEFINITION'; }
-
-          const content = line.substring(line.indexOf(':') + 1).trim();
-          html += `<div class="info-box box-${type}">
-            <div class="box-title">${title}</div>
-            <p>${inlineFormat(content)}</p>
-          </div>`;
-          continue;
-        }
-
-        // Main Title (H1)
-        if (i === 0 && line.startsWith('🧠')) {
-          html += `<h1 id="title">${inlineFormat(line)}</h1>`;
-          continue;
-        }
-
-        // Headings
-        if (line.match(/^\d+\.\s+[A-Z\s]/) || (line.startsWith('#') && !line.startsWith('##'))) {
-          closeList();
-          const cleanText = line.replace(/^#\s*/, '');
-          const id = 'section-' + slugify(cleanText);
-          html += `<h2 id="${id}">${inlineFormat(cleanText)}</h2>`;
-          continue;
-        }
-
-        if (line.startsWith('##') || line.match(/^Step \d+/i) || line.startsWith('EVERY MORNING') || line.startsWith('DURING DEEP WORK') || line.startsWith('WHEN YOU FEEL')) {
-          closeList();
-          const cleanText = line.replace(/^##\s*/, '');
-          const id = 'subsection-' + slugify(cleanText);
-          html += `<h3 id="${id}">${inlineFormat(cleanText)}</h3>`;
-          continue;
-        }
-
-        // Bullet Lists
-        if (line.startsWith('- ') || line.startsWith('• ')) {
-          if (!inList || listType !== 'ul') {
-            closeList();
-            inList = true;
-            listType = 'ul';
-            html += '<ul>\n';
-          }
-          html += `<li>${inlineFormat(line.substring(2))}</li>\n`;
-          continue;
-        }
-
-        // Numbered Lists
-        const numMatch = line.match(/^(\d+)\.\s+(.*)/);
-        if (numMatch && !line.match(/^\d+\.\s+[A-Z\s]{4,}/)) { // exclude main numbered titles
-          if (!inList || listType !== 'ol') {
-            closeList();
-            inList = true;
-            listType = 'ol';
-            html += '<ol>\n';
-          }
-          html += `<li>${inlineFormat(numMatch[2])}</li>\n`;
-          continue;
-        }
-
-        // Regular Paragraph
-        closeList();
-        html += `<p>${inlineFormat(line)}</p>\n`;
+    function toggleBookmark(id) {
+      if (state.bookmarked.includes(id)) {
+        state.bookmarked = state.bookmarked.filter(x => x !== id);
+      } else {
+        state.bookmarked.push(id);
       }
-
-      closeList();
-      closeTable();
-
-      container.innerHTML = html;
+      saveState();
+      renderQA();
     }
 
-    function inlineFormat(text) {
-      return text
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*(.*?)\*/g, '<em>$1</em>')
-        .replace(/`([^`]+)`/g, '<code>$1</code>');
-    }
-
-    function slugify(text) {
-      return text.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').substring(0, 50);
-    }
-
-    // TOC Generator
-    function generateTOC() {
-      const headings = document.querySelectorAll('.content h2, .content h3');
-      const tocList = document.getElementById('toc-list');
-      tocList.innerHTML = '';
-
-      headings.forEach((heading) => {
-        const li = document.createElement('li');
-        li.className = 'toc-item';
-
-        const a = document.createElement('a');
-        a.href = `#${heading.id}`;
-        a.className = `toc-link level-${heading.tagName.toLowerCase()}`;
-        a.textContent = heading.textContent.replace(/^[\d\.\s\🎯\🧠]+/, '').trim();
-        
-        a.addEventListener('click', (e) => {
-          e.preventDefault();
-          heading.scrollIntoView({ behavior: 'smooth' });
-          closeMobileSidebar();
-        });
-
-        li.appendChild(a);
-        tocList.appendChild(li);
-      });
-    }
-
-    // Calculate Reading Time
-    function calculateReadingTime() {
-      const text = document.getElementById('main-content').textContent;
-      const wordCount = text.trim().split(/\s+/).length;
-      const readTime = Math.ceil(wordCount / 200);
-      document.getElementById('read-time').textContent = `⏱️ ${readTime} min read (${wordCount} words)`;
-    }
-
-    // Search Engine
-    let currentMatchIndex = -1;
-    let totalMatches = 0;
-
-    function setupSearch() {
-      const searchInput = document.getElementById('search-input');
-      const searchStats = document.getElementById('search-stats');
-
-      searchInput.addEventListener('input', (e) => {
-        const query = e.target.value.trim();
-        clearHighlights();
-
-        if (!query) {
-          searchStats.textContent = '';
-          return;
-        }
-
-        performSearch(query);
-      });
-
-      window.addEventListener('keydown', (e) => {
-        if (e.key === '/' && document.activeElement !== searchInput) {
-          e.preventDefault();
-          searchInput.focus();
-        }
-        if (e.key === 'Escape') {
-          if (document.activeElement === searchInput) {
-            searchInput.blur();
-          }
-          closeMobileSidebar();
-        }
-      });
-    }
-
-    function clearHighlights() {
-      const highlights = document.querySelectorAll('mark.search-highlight');
-      highlights.forEach(mark => {
-        const parent = mark.parentNode;
-        parent.replaceChild(document.createTextNode(mark.textContent), mark);
-        parent.normalize();
-      });
-    }
-
-    function performSearch(query) {
-      const content = document.getElementById('main-content');
-      const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
-      
-      let matchCount = 0;
-
-      function highlightNode(node) {
-        if (node.nodeType === 3) { // Text node
-          const matches = node.data.match(regex);
-          if (matches) {
-            const fragment = document.createDocumentFragment();
-            let lastIdx = 0;
-            node.data.replace(regex, (match, p1, offset) => {
-              fragment.appendChild(document.createTextNode(node.data.substring(lastIdx, offset)));
-              const mark = document.createElement('mark');
-              mark.className = 'search-highlight';
-              mark.textContent = match;
-              fragment.appendChild(mark);
-              lastIdx = offset + match.length;
-              matchCount++;
-            });
-            fragment.appendChild(document.createTextNode(node.data.substring(lastIdx)));
-            node.parentNode.replaceChild(fragment, node);
-          }
-        } else if (node.nodeType === 1 && !['SCRIPT', 'STYLE', 'MARK'].includes(node.tagName)) {
-          Array.from(node.childNodes).forEach(highlightNode);
-        }
+    function toggleMastered(id) {
+      if (state.mastered.includes(id)) {
+        state.mastered = state.mastered.filter(x => x !== id);
+      } else {
+        state.mastered.push(id);
       }
-
-      highlightNode(content);
-
-      const searchStats = document.getElementById('search-stats');
-      searchStats.textContent = matchCount > 0 ? `${matchCount} matches` : 'No matches';
+      saveState();
+      renderQA();
     }
 
-    function escapeRegExp(string) {
-      return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    function updateStats() {
+      const total = qaDatabase.length;
+      const mastered = state.mastered.length;
+      const pct = total ? Math.round((mastered / total) * 100) : 0;
+
+      document.getElementById("totalQuestionsStat").textContent = total;
+      document.getElementById("masteredCount").textContent = mastered;
+      document.getElementById("totalCountTarget").textContent = total;
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+      document.getElementById("bookmarkCount").textContent = state.bookmarked.length;
+      document.getElementById("sessionCompletedText").textContent = `${state.sessionsDone.length}/${studySessions.length}`;
     }
 
-    // Scroll Progress & Active Heading Indicator
-    function setupScrollHandling() {
-      const progressBar = document.getElementById('progress-bar');
-      const progressText = document.getElementById('progress-text');
-      const backToTop = document.getElementById('back-to-top');
-
-      window.addEventListener('scroll', () => {
-        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = Math.min(Math.max((window.scrollY / totalHeight) * 100, 0), 100);
-        
-        progressBar.style.width = `${progress}%`;
-        progressText.textContent = `📊 Progress: ${Math.round(progress)}%`;
-
-        if (window.scrollY > 400) {
-          backToTop.classList.add('visible');
-        } else {
-          backToTop.classList.remove('visible');
-        }
-
-        updateActiveTOC();
-        saveReadingPosition();
-      });
-
-      backToTop.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+    function toggleTheme() {
+      document.body.classList.toggle("light-mode");
+      const isLight = document.body.classList.contains("light-mode");
+      state.theme = isLight ? "light" : "dark";
+      document.getElementById("themeToggle").textContent = isLight ? "🌙 Dark" : "☀️ Light";
+      saveState();
     }
 
-    function updateActiveTOC() {
-      const headings = Array.from(document.querySelectorAll('.content h2, .content h3'));
-      const scrollPos = window.scrollY + 100;
-
-      let currentHeading = null;
-      for (let i = headings.length - 1; i >= 0; i--) {
-        if (headings[i].offsetTop <= scrollPos) {
-          currentHeading = headings[i];
-          break;
-        }
-      }
-
-      const links = document.querySelectorAll('.toc-link');
-      links.forEach(link => link.classList.remove('active'));
-
-      if (currentHeading) {
-        const activeLink = document.querySelector(`.toc-link[href="#${currentHeading.id}"]`);
-        if (activeLink) {
-          activeLink.classList.add('active');
-        }
-      }
-    }
-
-    // Font Size Control
-    let currentFontSize = parseInt(localStorage.getItem('preferred-font-size')) || 16;
-
-    function setupFontControls() {
-      applyFontSize(currentFontSize);
-
-      document.getElementById('font-increase').addEventListener('click', () => {
-        if (currentFontSize < 24) {
-          currentFontSize += 1;
-          applyFontSize(currentFontSize);
-        }
-      });
-
-      document.getElementById('font-decrease').addEventListener('click', () => {
-        if (currentFontSize > 12) {
-          currentFontSize -= 1;
-          applyFontSize(currentFontSize);
-        }
-      });
-
-      document.getElementById('font-reset').addEventListener('click', () => {
-        currentFontSize = 16;
-        applyFontSize(currentFontSize);
-      });
-    }
-
-    function applyFontSize(size) {
-      document.documentElement.style.setProperty('--base-font-size', `${size}px`);
-      localStorage.setItem('preferred-font-size', size);
-    }
-
-    // Dark Mode Toggle
-    function setupThemeToggle() {
-      const themeToggle = document.getElementById('theme-toggle');
-      const savedTheme = localStorage.getItem('preferred-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-
-      if (savedTheme === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        themeToggle.textContent = '☀️';
-      }
-
-      themeToggle.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        if (currentTheme === 'dark') {
-          document.documentElement.removeAttribute('data-theme');
-          localStorage.setItem('preferred-theme', 'light');
-          themeToggle.textContent = '🌙';
-        } else {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          localStorage.setItem('preferred-theme', 'dark');
-          themeToggle.textContent = '☀️';
-        }
-      });
-    }
-
-    // Print Button
-    function setupPrint() {
-      document.getElementById('print-btn').addEventListener('click', () => {
-        window.print();
-      });
-    }
-
-    // Mobile Sidebar
-    function setupMobileSidebar() {
-      const toggleBtn = document.getElementById('toggle-sidebar');
-      const sidebar = document.getElementById('sidebar');
-      const overlay = document.getElementById('sidebar-overlay');
-
-      toggleBtn.addEventListener('click', () => {
-        sidebar.classList.toggle('open');
-        overlay.classList.toggle('open');
-      });
-
-      overlay.addEventListener('click', closeMobileSidebar);
-    }
-
-    function closeMobileSidebar() {
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('sidebar-overlay').classList.remove('open');
-    }
-
-    // Save/Restore Reading Position
-    function saveReadingPosition() {
-      localStorage.setItem('scroll-position', window.scrollY);
-    }
-
-    function restoreReadingPosition() {
-      const savedPos = localStorage.getItem('scroll-position');
-      if (savedPos && !window.location.hash) {
-        window.scrollTo(0, parseInt(savedPos));
-      }
-    }
-
-    // Initialization
-    window.addEventListener('DOMContentLoaded', () => {
-      parseAndRenderMarkdown(rawContent);
-      generateTOC();
-      calculateReadingTime();
-      setupSearch();
-      setupScrollHandling();
-      setupFontControls();
-      setupThemeToggle();
-      setupPrint();
-      setupMobileSidebar();
-      restoreReadingPosition();
-    });
+    init();
   </script>
 </body>
-</html>
+</html>s
