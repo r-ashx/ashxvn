@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rathod Ashvin - Resume</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #1e293b;
+    background: #f1f5f9;
+    line-height: 1.48;
+    font-size: 10pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto;
+    background: #ffffff;
+    padding: 36px 44px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border-top: 6px solid #0f172a;
+  }
+  @media print {
+    body { background: #ffffff; }
+    .page { margin: 0; box-shadow: none; width: 100%; min-height: auto; padding: 32px 40px; }
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid #e2e8f0;
+    margin-bottom: 18px;
+  }
+  .name {
+    font-size: 22pt;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+  .title {
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: #2563eb;
+    margin-top: 4px;
+    letter-spacing: 0.2px;
+  }
+  .contact {
+    text-align: right;
+    font-size: 9pt;
+    color: #475569;
+    line-height: 1.55;
+  }
+  .contact a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* Sections */
+  section { margin-bottom: 16px; }
+  h2 {
+    font-size: 9.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #0f172a;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+  .summary {
+    color: #334155;
+    font-size: 9.8pt;
+  }
+
+  /* Skills Grid */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 165px 1fr;
+    row-gap: 6px;
+    font-size: 9.6pt;
+  }
+  .skill-cat {
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .skill-list {
+    color: #334155;
+  }
+
+  /* Experience & Education Items */
+  .item { margin-bottom: 12px; }
+  .item:last-child { margin-bottom: 0; }
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .role {
+    font-weight: 700;
+    font-size: 10.2pt;
+    color: #0f172a;
+  }
+  .company {
+    font-weight: 600;
+    color: #2563eb;
+  }
+  .date {
+    font-size: 9pt;
+    font-weight: 600;
+    color: #64748b;
+    white-space: nowrap;
+  }
+  ul {
+    margin-top: 4px;
+    padding-left: 16px;
+    color: #334155;
+  }
+  li {
+    margin-bottom: 3px;
+    font-size: 9.6pt;
+  }
+  .edu-meta {
+    font-size: 9.3pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="name">RATHOD ASHVIN</div>
+      <div class="title"> Web Developer &nbsp;|&nbsp; Junior Developer</div>
+    </div>
+    <div class="contact">
+      Bhuj, Gujarat<br>
+      +91 9316439295 &nbsp;•&nbsp; r.ashvinfo@gmail.com<br>
+      <a href="https://www.linkedin.com/in/rathod-ashvin/">Linkedin-Rathod Ashvin</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Professional Summary</h2>
+    <p class="summary">
+      Detail-oriented Bachelor of Computer Applications (BCA) graduate with hands-on web development internship experience and a disciplined corporate operations background. Proficient in HTML, CSS, JavaScript fundamentals, Python, and MySQL, with practical exposure to PHP, Phalcon MVC, and Vue.js. Experienced in managing enterprise data using SAP and Microsoft Excel. Seeking an Entry-Level Web Developer or Junior Developer role to build clean, responsive web applications and grow within a collaborative engineering team.
+    </p>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-cat">Frontend</div>
+      <div class="skill-list">HTML5, CSS3, JavaScript (Fundamentals), Vue.js (Exposure)</div>
+
+      <div class="skill-cat">Backend &amp; Programming</div>
+      <div class="skill-list">Python (Basics), PHP (Exposure), Phalcon MVC</div>
+
+      <div class="skill-cat">Database</div>
+      <div class="skill-list">MySQL</div>
+
+      <div class="skill-cat">Tools &amp; Enterprise</div>
+      <div class="skill-list">Git, GitHub, VS Code, SAP, Microsoft Excel (Pivot Tables, Lookup Functions, Formulas)</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Internship Experience</h2>
+    <div class="item">
+      <div class="item-header">
+        <div><span class="role">Software Development Intern</span> &nbsp;—&nbsp; <span class="company">Bluemesys Private Limited</span></div>
+        <div class="date">26 Jan 2026 – 25 Feb 2026</div>
+      </div>
+      <ul>
+        <li>Contributed to a live client web application by modifying and extending features within an existing production codebase.</li>
+        <li>Implemented project requirements using PHP, Phalcon MVC, Vue.js, and relational database operations under senior developer guidance.</li>
+        <li>Leveraged AI-assisted development tools to accelerate debugging, code comprehension, and routine implementation tasks.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <div><span class="role">Full Stack Web Development Intern</span> &nbsp;—&nbsp; <span class="company">Welspun Living Limited</span></div>
+        <div class="date">May 2025 – July 2025</div>
+      </div>
+      <ul>
+        <li>Collaborated on an internal web development project, applying HTML, CSS, and JavaScript to build functional user interfaces.</li>
+        <li>Worked with MySQL databases and gained firsthand exposure to corporate software development workflows and version control practices.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Work Experience</h2>
+    <div class="item">
+      <div class="item-header">
+        <div><span class="role">Data Entry Operator</span> &nbsp;—&nbsp; <span class="company">Welspun Living Limited</span></div>
+        <div class="date">08 July 2026 – Present</div>
+      </div>
+      <ul>
+        <li>Manage and maintain accurate fabric inventory records across SAP and Microsoft Excel systems.</li>
+        <li>Log incoming fabric stock and material issuance transactions to ensure real-time inventory accuracy.</li>
+        <li>Analyze stock availability and generate operational reports using Excel formulas, lookup functions, sorting, filtering, and Pivot Tables.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="item">
+      <div class="item-header">
+        <div><span class="role">Bachelor of Computer Applications (BCA)</span> &nbsp;—&nbsp; SRK Institute of Management and Computer Education, Bhuj</div>
+        <div class="date">2023 – 2026</div>
+      </div>
+      <div class="edu-meta">Aggregate Percentage: <strong>73%</strong></div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <div><span class="role">Higher Secondary Education (12th – Commerce)</span> &nbsp;—&nbsp; Sir Ajitsinhji Government High School, Dhrangadhra (GSEB)</div>
+        <div class="date">March 2023</div>
+      </div>
+      <div class="edu-meta">Marks: <strong>518 / 700 (74%)</strong> &nbsp;|&nbsp; Percentile: <strong>90.06</strong></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
