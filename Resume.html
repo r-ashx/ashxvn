@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rathod Ashvin - Resume</title>
 <style>
   @page { size: A4; margin: 0; }
@@ -15,6 +16,42 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+
+  /* Floating Download / Save PDF Button */
+  .download-bar {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 1000;
+  }
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 9.8pt;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .download-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+  }
+  .download-btn:active {
+    transform: translateY(0);
+  }
+  .download-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+
   .page {
     width: 210mm;
     min-height: 297mm;
@@ -24,9 +61,39 @@
     box-shadow: 0 10px 30px rgba(0,0,0,0.08);
     border-top: 6px solid #0f172a;
   }
+
+  @media (max-width: 820px) {
+    .page {
+      width: 100%;
+      min-height: auto;
+      margin: 0;
+      padding: 24px 20px 76px;
+      box-shadow: none;
+    }
+    .download-bar {
+      top: auto;
+      bottom: 16px;
+      right: 16px;
+      left: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .download-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
   @media print {
+    .download-bar { display: none !important; }
     body { background: #ffffff; }
-    .page { margin: 0; box-shadow: none; width: 100%; min-height: auto; padding: 32px 40px; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      width: 100%;
+      min-height: auto;
+      padding: 32px 40px;
+    }
   }
 
   /* Header */
@@ -136,13 +203,23 @@
 </style>
 </head>
 <body>
+
+<div class="download-bar">
+  <button class="download-btn" type="button" onclick="downloadPDF()">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1zm-7 14a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/>
+    </svg>
+    Download PDF
+  </button>
+</div>
+
 <div class="page">
   <header>
     <div>
       <div class="name">RATHOD ASHVIN</div>
-      <div class="title"> Web Developer &nbsp;|&nbsp; Junior Developer</div>
+      <div class="title">Web Developer &nbsp;|&nbsp; Junior Developer</div>
     </div>
-    <div class="contact">
+       <div class="contact">
       Bhuj, Gujarat<br>
       +91 9316439295 &nbsp;•&nbsp; r.ashvinfo@gmail.com<br>
       <a href="https://www.linkedin.com/in/rathod-ashvin/">Linkedin-Rathod Ashvin</a>
@@ -233,5 +310,16 @@
     </div>
   </section>
 </div>
+
+<script>
+  function downloadPDF() {
+    const prevTitle = document.title;
+    document.title = "Rathod_Ashvin_Resume";
+    window.print();
+    setTimeout(() => {
+      document.title = prevTitle;
+    }, 500);
+  }
+</script>
 </body>
 </html>
