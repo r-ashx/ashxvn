@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Development Mind Map</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-dot: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+
+      /* Blue Theme - Technical Skills */
+      --blue-primary: #2563eb;
+      --blue-dark: #1e40af;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
+      --blue-line: #93c5fd;
+      --blue-shadow: rgba(37, 99, 235, 0.12);
+
+      /* Green Theme - Soft Skills */
+      --green-primary: #059669;
+      --green-dark: #065f46;
+      --green-light: #ecfdf5;
+      --green-border: #a7f3d0;
+      --green-line: #6ee7b7;
+      --green-shadow: rgba(5, 150, 105, 0.12);
+
+      --center-border: #cbd5e1;
+      --card-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --card-shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.09);
+      --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      overflow-x: hidden;
+    }
+
+    .mindmap-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* SVG Connector Overlay */
+    .connectors-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .connector-path {
+      fill: none;
+      stroke-width: 2.25;
+      stroke-linecap: round;
+      transition: stroke-width 0.25s ease, opacity 0.25s ease;
+    }
+
+    .connector-path.blue {
+      stroke: var(--blue-line);
+    }
+
+    .connector-path.green {
+      stroke: var(--green-line);
+    }
+
+    .connector-path.main-branch {
+      stroke-width: 2.75;
+    }
+
+    .connector-path.highlighted {
+      stroke-width: 3.5;
+    }
+
+    .connector-path.blue.highlighted {
+      stroke: var(--blue-primary);
+    }
+
+    .connector-path.green.highlighted {
+      stroke: var(--green-primary);
+    }
+
+    .connector-dot {
+      transition: r 0.25s ease;
+    }
+
+    .connector-dot.blue {
+      fill: var(--blue-primary);
+    }
+
+    .connector-dot.green {
+      fill: var(--green-primary);
+    }
+
+    /* Mind Map 3-Column Layout (Desktop) */
+    .mindmap-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 64px;
+    }
+
+    /* Left & Right Branches */
+    .branch {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .branch-left {
+      justify-content: flex-end;
+    }
+
+    .branch-right {
+      justify-content: flex-start;
+    }
+
+    /* Branch Root Pill */
+    .branch-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition);
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .branch-node svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .branch-node.blue {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 8px 20px var(--blue-shadow);
+    }
+
+    .branch-node.blue:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.22);
+    }
+
+    .branch-node.green {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      box-shadow: 0 8px 20px var(--green-shadow);
+    }
+
+    .branch-node.green:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(5, 150, 105, 0.22);
+    }
+
+    .toggle-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: transform 0.25s ease;
+    }
+
+    .branch.collapsed .toggle-badge {
+      transform: rotate(180deg);
+    }
+
+    /* Skill Cards Column */
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .branch.collapsed .skills-list {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95);
+    }
+
+    .skill-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: var(--card-shadow);
+      font-size: 0.925rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: var(--transition);
+      cursor: default;
+      min-width: 225px;
+    }
+
+    .skill-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .skill-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Blue Card Accent */
+    .branch-left .skill-card {
+      border-color: var(--blue-border);
+    }
+
+    .branch-left .skill-icon {
+      background-color: var(--blue-light);
+      color: var(--blue-primary);
+    }
+
+    .branch-left .skill-card:hover {
+      border-color: var(--blue-primary);
+      background-color: #fafcff;
+      transform: translateX(-4px);
+      box-shadow: 0 8px 20px var(--blue-shadow);
+    }
+
+    .branch-left .skill-card:hover .skill-icon {
+      background-color: var(--blue-primary);
+      color: #ffffff;
+    }
+
+    /* Green Card Accent */
+    .branch-right .skill-card {
+      border-color: var(--green-border);
+    }
+
+    .branch-right .skill-icon {
+      background-color: var(--green-light);
+      color: var(--green-primary);
+    }
+
+    .branch-right .skill-card:hover {
+      border-color: var(--green-primary);
+      background-color: #f9fefb;
+      transform: translateX(4px);
+      box-shadow: 0 8px 20px var(--green-shadow);
+    }
+
+    .branch-right .skill-card:hover .skill-icon {
+      background-color: var(--green-primary);
+      color: #ffffff;
+    }
+
+    /* Central Root Node */
+    .center-node {
+      background: #ffffff;
+      border: 2px solid transparent;
+      background-image: linear-gradient(#ffffff, #ffffff),
+                        linear-gradient(135deg, var(--blue-primary), var(--green-primary));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      border-radius: 22px;
+      padding: 26px 32px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      max-width: 280px;
+      transition: var(--transition);
+    }
+
+    .center-node:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.12);
+    }
+
+    .center-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue-light), var(--green-light));
+      color: var(--blue-primary);
+      margin-bottom: 12px;
+    }
+
+    .center-badge svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .center-node h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .center-node p {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Tablet Layout */
+    @media (max-width: 1120px) {
+      .mindmap-grid {
+        gap: 40px;
+      }
+
+      .branch {
+        gap: 28px;
+      }
+
+      .skill-card {
+        min-width: 195px;
+        padding: 10px 14px;
+        font-size: 0.875rem;
+      }
+
+      .center-node {
+        padding: 22px 24px;
+        max-width: 240px;
+      }
+    }
+
+    /* Mobile / Narrow Tablet Vertical Tree Layout */
+    @media (max-width: 860px) {
+      body {
+        padding: 32px 16px;
+        align-items: flex-start;
+      }
+
+      .connectors-svg {
+        display: none;
+      }
+
+      .mindmap-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+      }
+
+      .center-node {
+        order: -1;
+        width: 100%;
+        max-width: 420px;
+      }
+
+      .branch {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 420px;
+        gap: 16px;
+        position: relative;
+      }
+
+      .branch-node {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .skills-list {
+        width: 100%;
+        padding-left: 20px;
+        position: relative;
+      }
+
+      .branch.collapsed .skills-list {
+        display: none;
+      }
+
+      /* Clean CSS Tree Lines for Mobile */
+      .branch-left .skills-list::before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 0;
+        bottom: 22px;
+        width: 2px;
+        background: var(--blue-line);
+        border-radius: 2px;
+      }
+
+      .branch-right .skills-list::before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 0;
+        bottom: 22px;
+        width: 2px;
+        background: var(--green-line);
+        border-radius: 2px;
+      }
+
+      .skill-card {
+        width: 100%;
+        position: relative;
+      }
+
+      .branch-left .skill-card::before,
+      .branch-right .skill-card::before {
+        content: "";
+        position: absolute;
+        left: -12px;
+        top: 50%;
+        width: 12px;
+        height: 2px;
+      }
+
+      .branch-left .skill-card::before {
+        background: var(--blue-line);
+      }
+
+      .branch-right .skill-card::before {
+        background: var(--green-line);
+      }
+
+      .branch-left .skill-card:hover,
+      .branch-right .skill-card:hover {
+        transform: translateY(-2px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="mindmap-wrapper" id="mindmapWrapper">
+    <!-- Dynamic SVG Tree Connectors -->
+    <svg class="connectors-svg" id="connectorsSvg" aria-hidden="true"></svg>
+
+    <div class="mindmap-grid">
+      <!-- Branch 1: Technical Skills (Left - Blue Theme) -->
+      <section class="branch branch-left" id="branchTech" aria-label="Technical Skills">
+        <div class="skills-list" id="techSkillsList">
+          <div class="skill-card" data-branch="blue" data-index="0">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </span>
+            <span>HTML</span>
+          </div>
+
+          <div class="skill-card" data-branch="blue" data-index="1">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+              </svg>
+            </span>
+            <span>CSS</span>
+          </div>
+
+          <div class="skill-card" data-branch="blue" data-index="2">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </span>
+            <span>JavaScript</span>
+          </div>
+
+          <div class="skill-card" data-branch="blue" data-index="3">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </span>
+            <span>Responsive Web Design</span>
+          </div>
+
+          <div class="skill-card" data-branch="blue" data-index="4">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="6" y1="3" x2="6" y2="15"></line>
+                <circle cx="18" cy="6" r="3"></circle>
+                <circle cx="6" cy="18" r="3"></circle>
+                <path d="M18 9a9 9 0 0 1-9 9"></path>
+              </svg>
+            </span>
+            <span>Git &amp; GitHub</span>
+          </div>
+
+          <div class="skill-card" data-branch="blue" data-index="5">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </span>
+            <span>API &amp; JSON</span>
+          </div>
+        </div>
+
+        <button type="button" class="branch-node blue" id="techRoot" aria-expanded="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span>TECHNICAL SKILLS</span>
+          <span class="toggle-badge" aria-hidden="true">−</span>
+        </button>
+      </section>
+
+      <!-- Central Node -->
+      <header class="center-node" id="centerNode">
+        <div class="center-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <circle cx="4" cy="6" r="2"></circle>
+            <circle cx="20" cy="6" r="2"></circle>
+            <circle cx="4" cy="18" r="2"></circle>
+            <circle cx="20" cy="18" r="2"></circle>
+            <line x1="9.5" y1="10.5" x2="5.7" y2="7.3"></line>
+            <line x1="14.5" y1="10.5" x2="18.3" y2="7.3"></line>
+            <line x1="9.5" y1="13.5" x2="5.7" y2="16.7"></line>
+            <line x1="14.5" y1="13.5" x2="18.3" y2="16.7"></line>
+          </svg>
+        </div>
+        <h1>ASHx2.0</h1>
+      </header>
+
+      <!-- Branch 2: Soft Skills (Right - Green Theme) -->
+      <section class="branch branch-right" id="branchSoft" aria-label="Soft Skills">
+        <button type="button" class="branch-node green" id="softRoot" aria-expanded="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>SOFT SKILLS</span>
+          <span class="toggle-badge" aria-hidden="true">−</span>
+        </button>
+
+        <div class="skills-list" id="softSkillsList">
+          <div class="skill-card" data-branch="green" data-index="0">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </span>
+            <span>English Communication</span>
+          </div>
+
+          <div class="skill-card" data-branch="green" data-index="1">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </span>
+            <span>Effective Communication</span>
+          </div>
+
+          <div class="skill-card" data-branch="green" data-index="2">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+            </span>
+            <span>Verbal Communication</span>
+          </div>
+
+          <div class="skill-card" data-branch="green" data-index="3">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+              </svg>
+            </span>
+            <span>Active Listening</span>
+          </div>
+
+          <div class="skill-card" data-branch="green" data-index="4">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6"></path>
+                <path d="M10 22h4"></path>
+                <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
+              </svg>
+            </span>
+            <span>Problem Solving</span>
+          </div>
+
+          <div class="skill-card" data-branch="green" data-index="5">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                <path d="M10 6.5h4"></path>
+                <path d="M17.5 10v4"></path>
+              </svg>
+            </span>
+            <span>Logical Thinking</span>
+          </div>
+
+          <div class="skill-card" data-branch="green" data-index="6">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <span>Critical Thinking</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const wrapper = document.getElementById("mindmapWrapper");
+      const svg = document.getElementById("connectorsSvg");
+      const centerNode = document.getElementById("centerNode");
+      const techRoot = document.getElementById("techRoot");
+      const softRoot = document.getElementById("softRoot");
+      const branchTech = document.getElementById("branchTech");
+      const branchSoft = document.getElementById("branchSoft");
+      const techCards = Array.from(document.querySelectorAll("#techSkillsList .skill-card"));
+      const softCards = Array.from(document.querySelectorAll("#softSkillsList .skill-card"));
+
+      function createSvgElement(tag, attrs) {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [key, val] of Object.entries(attrs)) {
+          el.setAttribute(key, val);
+        }
+        return el;
+      }
+
+      function buildCurvePath(x1, y1, x2, y2) {
+        const deltaX = (x2 - x1) * 0.5;
+        return `M ${x1} ${y1} C ${x1 + deltaX} ${y1}, ${x2 - deltaX} ${y2}, ${x2} ${y2}`;
+      }
+
+      function drawConnectors() {
+        svg.innerHTML = "";
+
+        if (window.innerWidth <= 860) return;
+
+        const wrapRect = wrapper.getBoundingClientRect();
+        const centerRect = centerNode.getBoundingClientRect();
+        const techRootRect = techRoot.getBoundingClientRect();
+        const softRootRect = softRoot.getBoundingClientRect();
+
+        const getPoint = (rect, side) => {
+          const y = rect.top - wrapRect.top + rect.height / 2;
+          const x = side === "left"
+            ? rect.left - wrapRect.left
+            : rect.right - wrapRect.left;
+          return { x, y };
+        };
+
+        // 1. Center -> Technical Skills Root
+        const centerLeft = getPoint(centerRect, "left");
+        const techRight = getPoint(techRootRect, "right");
+        svg.appendChild(
+          createSvgElement("path", {
+            d: buildCurvePath(centerLeft.x, centerLeft.y, techRight.x, techRight.y),
+            class: "connector-path blue main-branch"
+          })
+        );
+        svg.appendChild(
+          createSvgElement("circle", {
+            cx: centerLeft.x,
+            cy: centerLeft.y,
+            r: 4,
+            class: "connector-dot blue"
+          })
+        );
+
+        // 2. Center -> Soft Skills Root
+        const centerRight = getPoint(centerRect, "right");
+        const softLeft = getPoint(softRootRect, "left");
+        svg.appendChild(
+          createSvgElement("path", {
+            d: buildCurvePath(centerRight.x, centerRight.y, softLeft.x, softLeft.y),
+            class: "connector-path green main-branch"
+          })
+        );
+        svg.appendChild(
+          createSvgElement("circle", {
+            cx: centerRight.x,
+            cy: centerRight.y,
+            r: 4,
+            class: "connector-dot green"
+          })
+        );
+
+        // 3. Technical Skills Root -> Left Skill Cards
+        if (!branchTech.classList.contains("collapsed")) {
+          const techLeft = getPoint(techRootRect, "left");
+          techCards.forEach((card, idx) => {
+            const cardRect = card.getBoundingClientRect();
+            const cardRight = getPoint(cardRect, "right");
+            svg.appendChild(
+              createSvgElement("path", {
+                d: buildCurvePath(techLeft.x, techLeft.y, cardRight.x, cardRight.y),
+                class: "connector-path blue",
+                "data-connector": `blue-${idx}`
+              })
+            );
+            svg.appendChild(
+              createSvgElement("circle", {
+                cx: cardRight.x,
+                cy: cardRight.y,
+                r: 3.5,
+                class: "connector-dot blue"
+              })
+            );
+          });
+        }
+
+        // 4. Soft Skills Root -> Right Skill Cards
+        if (!branchSoft.classList.contains("collapsed")) {
+          const softRight = getPoint(softRootRect, "right");
+          softCards.forEach((card, idx) => {
+            const cardRect = card.getBoundingClientRect();
+            const cardLeft = getPoint(cardRect, "left");
+            svg.appendChild(
+              createSvgElement("path", {
+                d: buildCurvePath(softRight.x, softRight.y, cardLeft.x, cardLeft.y),
+                class: "connector-path green",
+                "data-connector": `green-${idx}`
+              })
+            );
+            svg.appendChild(
+              createSvgElement("circle", {
+                cx: cardLeft.x,
+                cy: cardLeft.y,
+                r: 3.5,
+                class: "connector-dot green"
+              })
+            );
+          });
+        }
+      }
+
+      // Highlight connector path on card hover
+      document.querySelectorAll(".skill-card").forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          const id = `${card.dataset.branch}-${card.dataset.index}`;
+          const path = svg.querySelector(`[data-connector="${id}"]`);
+          if (path) path.classList.add("highlighted");
+        });
+
+        card.addEventListener("mouseleave", () => {
+          const id = `${card.dataset.branch}-${card.dataset.index}`;
+          const path = svg.querySelector(`[data-connector="${id}"]`);
+          if (path) path.classList.remove("highlighted");
+        });
+      });
+
+      // Expand / Collapse branch interaction
+      function setupBranchToggle(buttonEl, branchEl) {
+        buttonEl.addEventListener("click", () => {
+          const isCollapsed = branchEl.classList.toggle("collapsed");
+          buttonEl.setAttribute("aria-expanded", String(!isCollapsed));
+          const badge = buttonEl.querySelector(".toggle-badge");
+          if (badge) badge.textContent = isCollapsed ? "+" : "−";
+          drawConnectors();
+        });
+      }
+
+      setupBranchToggle(techRoot, branchTech);
+      setupBranchToggle(softRoot, branchSoft);
+
+      window.addEventListener("resize", drawConnectors);
+      window.addEventListener("load", drawConnectors);
+      requestAnimationFrame(drawConnectors);
+    })();
+  </script>
+</body>
+</html>
