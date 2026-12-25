@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#09090b" id="metaThemeColor">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
     <title>AxStream Player</title>
-    <!-- Unique Custom Favicon (Geometric Wave/Play Emblem) -->
+    <!-- Unique Custom Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23g)'/%3E%3Cpath d='M13 11L29 20L13 29V11Z' fill='white'/%3E%3Ccircle cx='28' cy='12' r='3' fill='%2322d3ee'/%3E%3C/svg%3E">
     <style>
         :root {
-            /* Dark Theme (Default) */
             --bg-main: #09090b;
             --bg-card: #141418;
             --bg-card-secondary: #1e1e24;
@@ -115,7 +116,6 @@
             font-weight: 500;
         }
 
-        /* Theme Toggle Button */
         .theme-toggle {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -143,7 +143,6 @@
             height: 18px;
         }
 
-        /* Cards */
         .card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -159,7 +158,7 @@
             gap: 12px;
         }
 
-        @media (min-width: 640px) {
+        @media (min-width: 720px) {
             .input-group {
                 flex-direction: row;
             }
@@ -217,20 +216,21 @@
 
         .button-group {
             display: flex;
-            gap: 10px;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         button.btn {
             cursor: pointer;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             border-radius: var(--radius-md);
-            padding: 0 20px;
+            padding: 0 16px;
             height: 50px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 7px;
             border: none;
             transition: var(--transition-smooth);
             white-space: nowrap;
@@ -243,7 +243,7 @@
             box-shadow: 0 4px 14px var(--accent-glow);
         }
 
-        @media (min-width: 640px) {
+        @media (min-width: 720px) {
             button.btn-primary {
                 flex: initial;
             }
@@ -275,7 +275,6 @@
             gap: 8px;
         }
 
-        /* Player Area */
         .player-section {
             display: flex;
             flex-direction: column;
@@ -363,7 +362,6 @@
             to { transform: rotate(360deg); }
         }
 
-        /* Extra Controls Bar */
         .controls-bar {
             width: 100%;
             background-color: var(--bg-card);
@@ -422,26 +420,30 @@
             cursor: pointer;
         }
 
-        /* Mobile Background Play Info Banner */
         .bg-tip-banner {
             width: 100%;
             background-color: var(--tip-bg);
             border: 1px solid var(--tip-border);
             border-radius: var(--radius-md);
-            padding: 12px 16px;
-            font-size: 0.83rem;
+            padding: 13px 16px;
+            font-size: 0.84rem;
             color: var(--text-main);
             display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            line-height: 1.45;
+            flex-direction: column;
+            gap: 6px;
+            line-height: 1.5;
         }
 
         .bg-tip-banner strong {
             color: var(--accent-primary);
         }
 
-        /* Error Panel */
+        .bg-tip-banner ul {
+            padding-left: 18px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
         .error-panel {
             width: 100%;
             background-color: var(--error-bg);
@@ -478,7 +480,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* History */
         .history-header {
             display: flex;
             justify-content: space-between;
@@ -660,10 +661,9 @@
 <body>
 
     <div class="app-container" id="appContainer">
-        <!-- Header with Unique Brand Icon & Dark/Light Toggle -->
+        <!-- Header -->
         <header class="app-header">
             <div class="brand">
-                <!-- Unique Geometric AxStream Icon (NOT YouTube logo) -->
                 <svg class="brand-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="axGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -701,7 +701,7 @@
         <div class="card">
             <div class="input-group">
                 <div class="input-wrapper">
-                    <input type="text" id="urlInput" placeholder="Paste video, live, or Shorts link here..." autocomplete="off" spellcheck="false">
+                    <input type="text" id="urlInput" placeholder="Paste link OR type anything to search YouTube..." autocomplete="off" spellcheck="false">
                     <button id="pasteBtn" class="paste-inline-btn" title="Paste from clipboard">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
@@ -714,13 +714,16 @@
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                             <polygon points="5 3 19 12 5 21 5 3"></polygon>
                         </svg>
-                        Play
+                        Play / Search
+                    </button>
+                    <button id="searchYtBtn" class="btn btn-secondary" title="Search directly on YouTube">
+                        🔍 Search
                     </button>
                     <button id="clearBtn" class="btn btn-secondary">Clear</button>
                 </div>
             </div>
             <div class="hint-text">
-                <span>Supports: watch?v=, youtu.be/, /shorts/, /live/ &amp; embed links</span>
+                <span>Link = Play here &nbsp;|&nbsp; Text = Direct YouTube Search</span>
                 <span id="videoTypeIndicator" style="font-weight: 600; color: var(--text-main);">Ready</span>
             </div>
         </div>
@@ -737,16 +740,19 @@
                         <rect x="2" y="4" width="20" height="16" rx="3"></rect>
                         <polygon points="10 9 15 12 10 15 10 9"></polygon>
                     </svg>
-                    <span>Paste any link above to start watching</span>
+                    <span>Paste any link above to play, or type a name to search YouTube</span>
                 </div>
                 <div id="ytPlayerMount" class="hidden"></div>
             </div>
 
-            <!-- Extra Controls Bar -->
+            <!-- Controls Bar -->
             <div class="controls-bar">
                 <div class="control-group">
-                    <button id="bgModeBtn" class="ctrl-btn" title="Keep media session active for mobile background play">
-                        🎧 Background Mode: <span id="bgModeState">ON</span>
+                    <button id="bgModeBtn" class="ctrl-btn" title="Auto-resume &amp; Media Session for background play">
+                        🎧 BG Guard: <span id="bgModeState">ON</span>
+                    </button>
+                    <button id="wakeLockBtn" class="ctrl-btn" title="Keep phone screen from turning off">
+                        📱 Screen Awake: <span id="wakeLockState">OFF</span>
                     </button>
                     <button id="loopBtn" class="ctrl-btn" title="Repeat current video">
                         🔁 Loop
@@ -767,12 +773,14 @@
                 </div>
             </div>
 
-            <!-- Honest Mobile Background Play Tip -->
+            <!-- Real Background Play Guide -->
             <div class="bg-tip-banner">
-                <span>💡</span>
-                <div>
-                    <strong>Phone Background Play Tip:</strong> Media Session controls are enabled automatically so your lock screen shows play/pause buttons. If Chrome or Safari pauses the iframe when you lock your phone, turn on <strong>"Desktop site"</strong> in your browser menu and resume playback from your notification shade.
-                </div>
+                <div><strong>⚠️ मोबाइल बैकग्राउंड में बजाने के लिए ज़रूरी बात:</strong></div>
+                <ul>
+                    <li>YouTube का प्लेयर Chrome/Safari में टैब छोड़ते ही <strong>खुद पॉज़</strong> हो जाता है।</li>
+                    <li><strong>Brave Browser</strong> या <strong>Firefox</strong> में इस GitHub लिंक को खोलें (इनमें Background Play ऑन करने का ऑप्शन मिलता है) — फिर 100% बैकग्राउंड और स्क्रीन लॉक में भी बजेगा।</li>
+                    <li>या Chrome में मेनू (⋮) से <strong>"Desktop site"</strong> ऑन करें और लॉक-स्क्रीन नोटिफिकेशन से दोबारा Play दबाएँ।</li>
+                </ul>
             </div>
 
             <div id="errorPanel" class="error-panel">
@@ -796,10 +804,11 @@
 
     <div id="toast" class="toast"></div>
 
-    <!-- Official YouTube IFrame Player API -->
+    <!-- Silent audio keep-alive for keeping Media Session awake on mobile -->
+    <audio id="bgKeepAliveAudio" loop playsinline preload="none" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA"></audio>
+
     <script src="https://www.youtube.com/iframe_api"></script>
     <script>
-        // State
         let ytPlayer = null;
         let ytApiReady = false;
         let currentVideoData = null;
@@ -807,8 +816,10 @@
         let isBgModeOn = true;
         let isTheater = false;
         let pendingVideoData = null;
+        let userManuallyPaused = false;
+        let wakeLockSentinel = null;
 
-        // DOM
+        // DOM Elements
         const htmlEl = document.documentElement;
         const metaThemeColor = document.getElementById('metaThemeColor');
         const themeToggleBtn = document.getElementById('themeToggleBtn');
@@ -818,6 +829,7 @@
         const urlInput = document.getElementById('urlInput');
         const pasteBtn = document.getElementById('pasteBtn');
         const playBtn = document.getElementById('playBtn');
+        const searchYtBtn = document.getElementById('searchYtBtn');
         const clearBtn = document.getElementById('clearBtn');
         const retryBtn = document.getElementById('retryBtn');
         const openYoutubeBtn = document.getElementById('openYoutubeBtn');
@@ -830,21 +842,23 @@
         const videoTypeIndicator = document.getElementById('videoTypeIndicator');
         const bgModeBtn = document.getElementById('bgModeBtn');
         const bgModeState = document.getElementById('bgModeState');
+        const wakeLockBtn = document.getElementById('wakeLockBtn');
+        const wakeLockState = document.getElementById('wakeLockState');
         const loopBtn = document.getElementById('loopBtn');
         const theaterBtn = document.getElementById('theaterBtn');
         const speedSelect = document.getElementById('speedSelect');
         const historyListContainer = document.getElementById('historyListContainer');
         const clearHistoryBtn = document.getElementById('clearHistoryBtn');
         const toastEl = document.getElementById('toast');
+        const bgKeepAliveAudio = document.getElementById('bgKeepAliveAudio');
 
-        // Toast Helper
         function showToast(msg) {
             toastEl.textContent = msg;
             toastEl.classList.add('show');
             setTimeout(() => toastEl.classList.remove('show'), 2200);
         }
 
-        // 1. Dark / Light Theme Toggle
+        // Theme Toggle
         function applyTheme(theme) {
             htmlEl.setAttribute('data-theme', theme);
             localStorage.setItem('axstream_theme', theme);
@@ -864,27 +878,67 @@
             applyTheme(current === 'dark' ? 'light' : 'dark');
         });
 
-        // 2. YouTube IFrame API & Media Session Setup
-        window.onYouTubeIframeAPIReady = function () {
-            ytApiReady = true;
-            if (pendingVideoData) {
-                loadVideo(pendingVideoData);
-                pendingVideoData = null;
+        // Screen Wake Lock
+        async function toggleWakeLock() {
+            if (!('wakeLock' in navigator)) {
+                showToast('Is browser me Wake Lock supported nahi hai');
+                return;
             }
-        };
+            if (wakeLockSentinel) {
+                await wakeLockSentinel.release();
+                wakeLockSentinel = null;
+                wakeLockBtn.classList.remove('active');
+                wakeLockState.textContent = 'OFF';
+                showToast('Screen Awake OFF');
+            } else {
+                try {
+                    wakeLockSentinel = await navigator.wakeLock.request('screen');
+                    wakeLockBtn.classList.add('active');
+                    wakeLockState.textContent = 'ON';
+                    showToast('Screen Awake ON (Screen off nahi hogi)');
+                    wakeLockSentinel.addEventListener('release', () => {
+                        wakeLockBtn.classList.remove('active');
+                        wakeLockState.textContent = 'OFF';
+                        wakeLockSentinel = null;
+                    });
+                } catch (e) {
+                    showToast('Screen Awake enable nahi ho paya');
+                }
+            }
+        }
+        wakeLockBtn.addEventListener('click', toggleWakeLock);
+
+        // Background Keep-Alive & Media Session
+        function startKeepAlive() {
+            if (!isBgModeOn) return;
+            bgKeepAliveAudio.volume = 0.01;
+            bgKeepAliveAudio.play().catch(() => {});
+        }
+
+        function stopKeepAlive() {
+            bgKeepAliveAudio.pause();
+        }
 
         function updateMediaSession(videoData) {
             if (!('mediaSession' in navigator) || !videoData) return;
             try {
                 navigator.mediaSession.metadata = new MediaMetadata({
-                    title: videoData.isShort ? 'AxStream Short' : 'AxStream Video',
+                    title: videoData.isShort ? 'AxStream Short' : 'AxStream Stream',
                     artist: 'Playing via AxStream',
                     artwork: [
                         { src: `https://i.ytimg.com/vi/${videoData.id}/hqdefault.jpg`, sizes: '480x360', type: 'image/jpeg' }
                     ]
                 });
-                navigator.mediaSession.setActionHandler('play', () => ytPlayer?.playVideo?.());
-                navigator.mediaSession.setActionHandler('pause', () => ytPlayer?.pauseVideo?.());
+                navigator.mediaSession.setActionHandler('play', () => {
+                    userManuallyPaused = false;
+                    ytPlayer?.playVideo?.();
+                    startKeepAlive();
+                });
+                navigator.mediaSession.setActionHandler('pause', () => {
+                    userManuallyPaused = true;
+                    ytPlayer?.pauseVideo?.();
+                    stopKeepAlive();
+                });
                 navigator.mediaSession.setActionHandler('seekbackward', () => {
                     const t = ytPlayer?.getCurrentTime?.() || 0;
                     ytPlayer?.seekTo?.(Math.max(0, t - 10), true);
@@ -896,17 +950,32 @@
             } catch (e) {}
         }
 
-        // Keep playing hook when tab loses visibility (if BG mode enabled)
+        // Auto-resume Guard when tab goes to background
         document.addEventListener('visibilitychange', () => {
-            if (document.hidden && isBgModeOn && ytPlayer && typeof ytPlayer.getPlayerState === 'function') {
-                const state = ytPlayer.getPlayerState();
-                if (state === YT.PlayerState.PLAYING) {
-                    updateMediaSession(currentVideoData);
-                }
+            if (!isBgModeOn || !ytPlayer || !currentVideoData || userManuallyPaused) return;
+            if (document.hidden) {
+                startKeepAlive();
+                updateMediaSession(currentVideoData);
+                setTimeout(() => {
+                    try {
+                        if (ytPlayer.getPlayerState && ytPlayer.getPlayerState() === YT.PlayerState.PAUSED && !userManuallyPaused) {
+                            ytPlayer.playVideo();
+                        }
+                    } catch (e) {}
+                }, 400);
             }
         });
 
-        // 3. URL Extractor
+        // YouTube IFrame API Ready
+        window.onYouTubeIframeAPIReady = function () {
+            ytApiReady = true;
+            if (pendingVideoData) {
+                loadVideo(pendingVideoData);
+                pendingVideoData = null;
+            }
+        };
+
+        // Extract Video ID
         function extractYouTubeVideo(url) {
             if (!url || typeof url !== 'string') return null;
             const trimmedUrl = url.trim();
@@ -952,7 +1021,18 @@
             return { id: videoId, isShort, originalUrl: trimmedUrl };
         }
 
-        // 4. Load & Control Player
+        function searchOnYouTube(query) {
+            const cleanQuery = (query || '').trim();
+            if (!cleanQuery) {
+                showError('Search karne ke liye kuch type karo.');
+                return;
+            }
+            hideError();
+            const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanQuery)}`;
+            window.open(ytSearchUrl, '_blank', 'noopener,noreferrer');
+            showToast('Opening YouTube Search...');
+        }
+
         function setLoading(state) {
             loaderOverlay.classList.toggle('active', state);
         }
@@ -974,6 +1054,7 @@
             }
 
             hideError();
+            userManuallyPaused = false;
             currentVideoData = videoData;
             setLoading(true);
 
@@ -990,6 +1071,7 @@
             }
 
             const speed = parseFloat(speedSelect.value) || 1;
+            startKeepAlive();
 
             if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
                 ytPlayer.loadVideoById(videoData.id);
@@ -1003,7 +1085,9 @@
                         autoplay: 1,
                         playsinline: 1,
                         rel: 0,
-                        modestbranding: 1
+                        modestbranding: 1,
+                        enablejsapi: 1,
+                        origin: window.location.origin
                     },
                     events: {
                         onReady: (e) => {
@@ -1015,7 +1099,16 @@
                         onStateChange: (e) => {
                             if (e.data === YT.PlayerState.PLAYING) {
                                 setLoading(false);
+                                userManuallyPaused = false;
+                                startKeepAlive();
                                 updateMediaSession(currentVideoData);
+                            } else if (e.data === YT.PlayerState.PAUSED) {
+                                // Agar tab hidden hai aur BG Guard on hai, to auto-resume try karo
+                                if (document.hidden && isBgModeOn && !userManuallyPaused) {
+                                    setTimeout(() => {
+                                        try { e.target.playVideo(); } catch (err) {}
+                                    }, 250);
+                                }
                             } else if (e.data === YT.PlayerState.ENDED && isLooping) {
                                 e.target.seekTo(0);
                                 e.target.playVideo();
@@ -1034,6 +1127,8 @@
 
         function clearPlayer() {
             urlInput.value = '';
+            userManuallyPaused = true;
+            stopKeepAlive();
             if (ytPlayer && typeof ytPlayer.stopVideo === 'function') {
                 ytPlayer.stopVideo();
             }
@@ -1047,13 +1142,14 @@
             setLoading(false);
         }
 
-        // 5. Extra Control Buttons
+        // Control Buttons
         bgModeBtn.classList.toggle('active', isBgModeOn);
         bgModeBtn.addEventListener('click', () => {
             isBgModeOn = !isBgModeOn;
             bgModeBtn.classList.toggle('active', isBgModeOn);
             bgModeState.textContent = isBgModeOn ? 'ON' : 'OFF';
-            showToast(isBgModeOn ? 'Background Mode enabled' : 'Background Mode disabled');
+            if (!isBgModeOn) stopKeepAlive();
+            showToast(isBgModeOn ? 'BG Guard enabled' : 'BG Guard disabled');
         });
 
         loopBtn.addEventListener('click', () => {
@@ -1076,7 +1172,6 @@
             }
         });
 
-        // Quick Paste
         pasteBtn.addEventListener('click', async () => {
             try {
                 const text = await navigator.clipboard.readText();
@@ -1090,7 +1185,7 @@
             }
         });
 
-        // 6. History with Thumbnails
+        // History
         function getHistory() {
             try {
                 return JSON.parse(localStorage.getItem('axstream_history')) || [];
@@ -1175,17 +1270,22 @@
             });
         }
 
-        // Actions
         function handlePlayAction() {
-            const videoData = extractYouTubeVideo(urlInput.value);
-            if (!videoData) {
-                showError('Please enter a valid video or Shorts URL.');
+            const rawText = urlInput.value.trim();
+            if (!rawText) {
+                showError('Please enter a link or search term.');
                 return;
             }
-            loadVideo(videoData);
+            const videoData = extractYouTubeVideo(rawText);
+            if (videoData) {
+                loadVideo(videoData);
+            } else {
+                searchOnYouTube(rawText);
+            }
         }
 
         playBtn.addEventListener('click', handlePlayAction);
+        searchYtBtn.addEventListener('click', () => searchOnYouTube(urlInput.value));
         urlInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handlePlayAction(); });
         clearBtn.addEventListener('click', clearPlayer);
         retryBtn.addEventListener('click', () => currentVideoData ? loadVideo(currentVideoData) : handlePlayAction());
@@ -1199,7 +1299,6 @@
             showToast('History cleared');
         });
 
-        // Init
         document.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('axstream_theme') || 'dark';
             applyTheme(savedTheme);
